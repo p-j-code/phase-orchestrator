@@ -16,7 +16,7 @@ import {
   runGuide, runDev, formatVerifyOutcomeLine, maybeRecordReportModeVerifyFailLesson,
   buildPhaseScoutPrompt, renderScoutNote, PHASE_SCOUT_SYSTEM_PROMPT, completeMergedPhase,
 } from './lib/phase-runner.js';
-import { runDetachedAcceptanceCheck, CHECKER_ALLOWED_TOOLS, decideVerdict } from './lib/verify-loop.js';
+import { runDetachedAcceptanceCheck, CHECKER_ALLOWED_TOOLS, acceptanceEvent } from './lib/verify-loop.js';
 import { validatePlanStructure, formatPlanProblems } from './lib/plan-validate.js';
 import { isTransientError, isProviderRateLimitError } from './lib/transient-errors.js';
 import { getRateLimitRetryAt } from './lib/unattended-retry.js';
@@ -552,6 +552,11 @@ export async function runReadyForQaRuntimeGate({ projectName, workspaceDir, cfg,
   return { ran: true, blocked: false, reason: null, verdict, status: result.status };
 }
 
+function recordAcceptanceEvent(runId, project, phase, outcome) {
+  const event = acceptanceEvent(outcome);
+  if (event) recordRunEvent(runId, event.kind, { project, phase, ...event.detail });
+}
+
 export function spawnDetachedVerify({ cfg, projectName, projDir, workspaceDir, job, notifier = null, runId = null }, deps = {}) {
   const runDetachedAcceptanceCheckFn = deps.runDetachedAcceptanceCheck ?? runDetachedAcceptanceCheck;
   // Label matches runPhaseAcceptanceCheck's inline label BYTE-FOR-BYTE (`Phase
@@ -572,13 +577,7 @@ export function spawnDetachedVerify({ cfg, projectName, projDir, workspaceDir, j
       // genuinely arrives on this later tick, not at the phase's own
       // dev-completed event (see executeAction's 'dev' branch for the
       // synchronous/gate-mode equivalent).
-      if (outcome?.verdict == null) {
-        // Null/undefined verdict = inconclusive check — must NOT be recorded as a pass.
-        recordRunEvent(runId, 'acceptance-inconclusive', { project: projectName, phase: job.phaseN, unmet: 0 });
-      } else {
-        const { effective_fail, unmet } = decideVerdict(outcome.verdict);
-        recordRunEvent(runId, effective_fail ? 'acceptance-fail' : 'acceptance-pass', { project: projectName, phase: job.phaseN, unmet: unmet.length });
-      }
+      recordAcceptanceEvent(runId, projectName, job.phaseN, outcome);
       return outcome;
     })
     .catch((err) => {
@@ -3673,6 +3672,12 @@ async function executeAction(action, { projectName, brief, cfg, notifier = null,
     const result = await runDev({ projectName, deferVerify: true });
     await notifyContextDriftIfAny(result, notifier, projectName);
     recordRunEvent(runId, result.is_error ? 'dev-failed' : 'dev-completed', { project: projectName, phase: action.phaseN });
+    // Phase 57 (P1, run_events timeline) — the gate-mode (synchronous)
+    // acceptance verdict; the deferred/report-mode equivalent is recorded
+    // later, on its own tick, inside spawnDetachedVerify. Recorded before the
+    // is_error branch because a phase that FAILS its gate comes back as an
+    // error: recording only on success meant 'acceptance-fail' never appeared.
+    recordAcceptanceEvent(runId, projectName, action.phaseN, result.verify_outcome);
     if (result.is_error) {
       // v0.14.36 → phase-23: failure-driven escalation. Any dev failure (agent
       // error, no-commit, validator-gate failure) marks the phase so its NEXT
@@ -3711,13 +3716,6 @@ async function executeAction(action, { projectName, brief, cfg, notifier = null,
         result._validation_failed = true;
         result._validator_summary = validatorOutcome.summary;
         recordRunEvent(runId, 'validator-failed', { project: projectName, phase: action.phaseN, summary: validatorOutcome.summary });
-      }
-      // Phase 57 (P1, run_events timeline) — the gate-mode (synchronous)
-      // acceptance verdict; the deferred/report-mode equivalent is recorded
-      // later, on its own tick, inside spawnDetachedVerify.
-      if (result.verify_outcome) {
-        const { effective_fail, unmet } = decideVerdict(result.verify_outcome.verdict || {});
-        recordRunEvent(runId, effective_fail ? 'acceptance-fail' : 'acceptance-pass', { project: projectName, phase: action.phaseN, unmet: unmet.length });
       }
       // Per-phase ping so Prem can track progress during a long `go` run.
       // Phase 58 (notify_outbox): queued UNCONDITIONALLY — the `notifier &&`

@@ -719,6 +719,34 @@ export function decideVerdict(verdict) {
   return { effective_fail, unmet, unverifiable };
 }
 
+/**
+ * Turn an acceptance outcome into the run_events row that describes it.
+ *
+ * The one rule: only a check that produced a verdict may be reported as a pass
+ * or a fail. decideVerdict() answers "did any criterion fail?", and with no
+ * verdict the answer is "none did", so passing it an empty verdict turns a
+ * cancelled, rate-limited or skipped check into "acceptance pass, 0 unmet".
+ * Every call site that writes an acceptance event goes through here so that
+ * guard cannot be present on one path and missing on another.
+ *
+ * @param {{status?: string, verdict?: object|null, errors?: string[]}|null|undefined} outcome
+ * @returns {{kind: string, detail: object}|null} null when no check was attempted
+ */
+export function acceptanceEvent(outcome) {
+  if (!outcome) return null;
+  if (outcome.status === 'skipped-trivial') {
+    return { kind: 'acceptance-skipped', detail: { reason: 'docs-only change' } };
+  }
+  const undecided = outcome.status === 'inconclusive' || outcome.status === 'usage-limit';
+  if (undecided || !outcome.verdict) {
+    const reason = String(outcome.errors?.[0] || 'no valid verdict').slice(0, 200);
+    return { kind: 'acceptance-inconclusive', detail: { reason } };
+  }
+  const { effective_fail, unmet } = decideVerdict(outcome.verdict);
+  const failed = effective_fail || outcome.status === 'fail';
+  return { kind: failed ? 'acceptance-fail' : 'acceptance-pass', detail: { unmet: unmet.length } };
+}
+
 function criterionKey(value) {
   return String(value?.criterion ?? value?.text ?? value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }

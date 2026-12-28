@@ -33,7 +33,7 @@ import {
 } from './git.js';
 import { provisionLane, destroyLane } from './lane-manager.js';
 import { runDev, completeMergedPhase } from './phase-runner.js';
-import { runAcceptanceCheck, decideVerdict } from './verify-loop.js';
+import { runAcceptanceCheck, decideVerdict, acceptanceEvent } from './verify-loop.js';
 import { windowStatus } from '../billing-guard.js';
 import { withJobKey } from '../claude-runner.js';
 import { runValidatorGate, gateFailureExcerpt } from './validators.js';
@@ -389,7 +389,8 @@ export async function runSpeculativeDuo(
       // Keep BOTH legs' verify.json (per-tier — the both-fail case needs both).
       // eslint-disable-next-line no-await-in-loop
       await writeLegVerify({ projDir, phaseN, phaseTitle, tier: leg.def.tier, verdict: leg.verdict });
-      _recordRunEvent(runId, jr?.status === 'pass' ? 'acceptance-pass' : 'acceptance-fail', { project: projectName, phase: phaseN, unmet });
+      const event = acceptanceEvent(jr || { status: 'inconclusive', verdict: null });
+      _recordRunEvent(runId, event.kind, { project: projectName, phase: phaseN, tier: leg.def.tier, ...event.detail });
     }
 
     // ── 5. Decide the winner ────────────────────────────────────────────────

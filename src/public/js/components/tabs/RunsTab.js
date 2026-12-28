@@ -23,6 +23,8 @@ const EVENT_META = {
   'validator-failed': { tone: 'err',  label: 'validator failed' },
   'acceptance-pass':  { tone: 'ok',   label: 'acceptance pass' },
   'acceptance-fail':  { tone: 'err',  label: 'acceptance fail' },
+  'acceptance-inconclusive': { tone: 'warn', label: 'not verified' },
+  'acceptance-skipped':      { tone: 'muted', label: 'check skipped' },
   'review-verdict':   { tone: 'info', label: 'review verdict' },
   'fix-started':      { tone: 'info', label: 'fix started' },
   'fix-completed':    { tone: 'ok',   label: 'fix completed' },

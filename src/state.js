@@ -3473,7 +3473,8 @@ export function markOperatorQuestionNotified(id) {
 // Documented kind vocabulary, one-line call sites in auto-runner.js:
 //   run-started, plan-created, phase-started, dev-completed, dev-failed,
 //   reprompt, escalated, heal-attempt, validator-failed, acceptance-pass,
-//   acceptance-fail (detail: unmet count), review-verdict (detail: score),
+//   acceptance-fail (detail: unmet count), acceptance-inconclusive,
+//   acceptance-skipped (detail: reason), review-verdict (detail: score),
 //   fix-started, fix-completed, fix-parked, audit-completed, bugs-promoted
 //   (detail: count), checkpoint-pause, budget-pause, run-paused, run-completed.
 

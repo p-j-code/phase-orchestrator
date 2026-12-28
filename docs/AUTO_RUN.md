@@ -804,6 +804,8 @@ never fail a run.
 | `heal-attempt` | auto-heal ran (`detail.healed`) |
 | `validator-failed` | external validators failed (`detail.summary`) |
 | `acceptance-pass` / `acceptance-fail` | the acceptance verdict (`detail.unmet`) — recorded in gate mode inline, in report/async mode on the deferred verify tick |
+| `acceptance-inconclusive` | the check ended without a verdict (cancelled, rate-limited, timed out, unreadable) — the phase is **not verified** (`detail.reason`) |
+| `acceptance-skipped` | no check was needed, e.g. a docs-only change (`detail.reason`) |
 | `review-verdict` | a guide review scoreline (`detail.score`) |
 | `fix-started` / `fix-completed` / `fix-parked` | bug-fix lifecycle (`detail.round`) |
 | `audit-completed` | a completion audit pass finished |

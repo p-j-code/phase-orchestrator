@@ -1328,7 +1328,7 @@ export const TOOL_DETAILS_BY_NAME = {
     inputSchema: { type: 'object', properties: { name: str('Optional log filename from the list, e.g. "2026-07-06T…-result.md".') } },
   },
   get_run_timeline: {
-    description: 'Append-only per-run timeline — "what happened during run N?" in one call: run-started, plan-created, phase-started, dev-completed/failed, reprompt, escalated, heal-attempt, acceptance-pass/fail, review-verdict, fix events, audit-completed, bugs-promoted, and the closing pause/complete. Omit run_id for the project\'s most recent run. A legacy run with no recorded events returns events:[] (report "no timeline recorded").',
+    description: 'Append-only per-run timeline — "what happened during run N?" in one call: run-started, plan-created, phase-started, dev-completed/failed, reprompt, escalated, heal-attempt, acceptance-pass/fail/inconclusive/skipped (inconclusive = the check never produced a verdict, so the phase is NOT verified), review-verdict, fix events, audit-completed, bugs-promoted, and the closing pause/complete. Omit run_id for the project\'s most recent run. A legacy run with no recorded events returns events:[] (report "no timeline recorded").',
     inputSchema: { type: 'object', properties: { ...projectProp, run_id: { type: 'integer', description: 'Auto-run id (from list_jobs / project_overview). Omit for the most recent run.' } }, required: ['project'] },
   },
   get_live_progress: {
