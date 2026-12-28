@@ -106,7 +106,8 @@ export async function migrateGit({ projectName, branch = 'develop', remote = nul
     if (!add.ok) throw new Error(`Could not add remote: ${add.stderr}`);
     console.log(chalk.green(`  ✓ Set origin → ${remote}`));
   } else if (remote && remote !== currentRemote) {
-    console.warn(chalk.yellow(`  ⚠ Existing origin (${currentRemote}) differs from --remote (${remote}). Not changing — pass --force-remote to override.`));
+// Carrying on would push this project's work to somebody else's address.
+    throw new Error(`Existing origin (${currentRemote}) differs from --remote (${remote}). Nothing was pushed. Change it yourself with: git -C ${workspaceDir} remote set-url origin ${remote}`);
   } else {
     console.log(chalk.green(`  ✓ origin already set: ${currentRemote}`));
   }

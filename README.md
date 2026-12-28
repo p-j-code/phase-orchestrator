@@ -73,7 +73,8 @@ npm install
 npm run init            # one-time user config + creates the SQLite schema
 npm run doctor          # checks Claude Code auth and model selection
 
-npm run new -- todo-cli --profile nodejs-microservice --tech "Node 22, TypeScript"
+git init --bare ~/todo-cli.git  # where finished phases are pushed; an empty GitHub repo works too
+npm run new -- todo-cli --profile nodejs-microservice --tech "Node 22, TypeScript" --git-remote file://$HOME/todo-cli.git
 $EDITOR projects/todo-cli/.guide/brief.md   # describe what to build
 
 npm run go -- todo-cli  # plan → phases → reviews, pausing at checkpoints

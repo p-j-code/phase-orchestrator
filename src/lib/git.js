@@ -74,15 +74,16 @@ export async function runGitOrThrow(workspaceDir, args, opts) {
 
 // ── Inspection ────────────────────────────────────────────────────────────
 
+// True only when workspaceDir is the top of its own repo. Git looks upwards for a repo, and
+// projects/ sits inside the orchestrator's own checkout: a new, empty workspace must not be
+// mistaken for it, or its branch and commits would land in (and be pushed from) this repo.
 export async function isGitRepo(workspaceDir) {
+  const r = await runGit(workspaceDir, ['rev-parse', '--show-toplevel']);
+  if (!r.ok || !r.stdout) return false;
   try {
-    await fs.access(path.join(workspaceDir, '.git'));
-  } catch {
-    // .git may be a file (worktree) or missing
-    const r = await runGit(workspaceDir, ['rev-parse', '--git-dir']);
-    return r.ok;
-  }
-  return true;
+    const [top, here] = await Promise.all([fs.realpath(r.stdout.trim()), fs.realpath(workspaceDir)]);
+    return top === here;
+  } catch { return false; }
 }
 
 export async function hasRemote(workspaceDir, name = 'origin') {

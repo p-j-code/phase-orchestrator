@@ -57,6 +57,7 @@ export function looksLikeGitUrl(url) {
     /^https?:\/\/.+/.test(url) ||         // https://github.com/...
     /^git:\/\/.+/.test(url) ||             // git:// protocol
     /^ssh:\/\/.+/.test(url) ||             // ssh:// protocol
+    /^file:\/\/\/.+/.test(url) ||          // file:///path/to/repo.git, a bare repo on this machine
     /^[\w.-]+@[\w.-]+:.+/.test(url)        // git@github.com:user/repo.git
   );
 }
