@@ -15,9 +15,20 @@
   - The pm2 processes are now `phase-orchestrator-web` and
     `phase-orchestrator-worker`. Delete the old ones first.
   - The dashboard asks for its token once more.
+- **Reset times in chat and logs now use your computer's time zone** and name
+  it, for example `3:00 PM (America/New_York)`. They were always shown in Indian
+  time. On a server set to UTC you will see UTC: set `TZ` to change that.
 
 ### Fixed
 
+- **Usage-limit resets now work outside India.** Claude says when a limit ends
+  as `resets 3pm (America/New_York)`, but the zone was ignored and the time read
+  as Indian time, so calls could be blocked for many hours too long or retried
+  too early. The named zone is now used, including daylight saving. If the zone
+  is missing or unknown, the time is not guessed: the normal fallback wait
+  applies (`billing.provider_circuit_breaker.fallback_cooldown_minutes`, 30
+  minutes by default, for the shared block on calls) and then Claude is asked
+  again. *(transient-errors.js, unattended-retry.js, chat-engine.js)*
 - **Your Mac can go back to sleep after a run.** If one Claude call ended just as
   the next one started, the app could lose track of the helper that keeps the
   Mac awake (`caffeinate`). The helper was then never stopped, and the app
