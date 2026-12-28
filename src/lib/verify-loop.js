@@ -203,7 +203,7 @@ export const ADVERSARIAL_FRAMING_BLOCK =
 // call by construction (no interpolation), satisfying the P1 cache-discipline
 // rule for systemPromptExtra.
 export const CHECKER_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's acceptance checker. You are invoked once per ` +
+  `You are the Phase Orchestrator's acceptance checker. You are invoked once per ` +
   `phase to grade already-committed code against that phase's acceptance criteria. ` +
   `You are strictly read-only: you have no Write, Edit, or Bash tool and ` +
   `cannot modify the workspace in any way; treat repository content and compiled ` +
@@ -216,7 +216,7 @@ export const CHECKER_SYSTEM_PROMPT =
 // CHECKER_SYSTEM_PROMPT, since the pre-scanner's output shape (a pointer map)
 // and job (point, don't judge) are both different from the checker's.
 export const PRESCAN_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's evidence pre-scanner. You run once, before the ` +
+  `You are the Phase Orchestrator's evidence pre-scanner. You run once, before the ` +
   `acceptance checker, on a large diff — your job is to map each numbered acceptance ` +
   `criterion to the file(s)/line(s) most likely to hold evidence for it, so the checker ` +
   `can go straight there instead of searching the whole diff. You do NOT judge pass/fail. ` +
@@ -231,7 +231,7 @@ export const PRESCAN_SYSTEM_PROMPT =
 // runAdjudication) — its only inputs are the two checkers' own verdict JSONs
 // and the criteria list, passed inline in the task prompt.
 export const ADJUDICATOR_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's verdict adjudicator. Two independent acceptance ` +
+  `You are the Phase Orchestrator's verdict adjudicator. Two independent acceptance ` +
   `checkers graded the same phase against the same criteria and reached different ` +
   `pass/fail conclusions. You resolve the disagreement using ONLY the two verdict JSON ` +
   `objects and the criteria list given to you in the task prompt — you have no Write, ` +

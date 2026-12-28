@@ -321,7 +321,7 @@ export async function selfHealOrchestrator(err, { notifier = null, cfg = {}, run
       cwd: REPO_ROOT,
       prompt,
       systemPromptFile: null,
-      systemPromptExtra: 'You repair one confirmed Ashmero Orchestrator bug. Read only the named source file, make the smallest correct edit, and never touch project workspaces or unrelated files.',
+      systemPromptExtra: 'You repair one confirmed Phase Orchestrator bug. Read only the named source file, make the smallest correct edit, and never touch project workspaces or unrelated files.',
       sessionId: null,
       role: null,
       // This is orchestrator-level work, not a user project. Keeping project

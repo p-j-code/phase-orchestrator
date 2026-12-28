@@ -1,6 +1,6 @@
 // HTTP client. Bearer auth from localStorage; 401 triggers the registered handler.
 
-const TOKEN_KEY = 'ashmero_token';
+const TOKEN_KEY = 'orchestrator_token';
 
 let _onUnauthorized = null;
 

@@ -1,4 +1,4 @@
-// `ashmero chat [project]` — interactive control-plane chat in the terminal.
+// `node src/orchestrator.js chat [project]` — interactive control-plane chat in the terminal.
 // A thin REPL over src/chat/chat-engine.js: same engine, same threads, same
 // MCP control tools as the web UI chat. Local slash-commands handle thread
 // management without burning a Claude call.
@@ -53,7 +53,7 @@ export async function chatRepl({ project = null, fresh = false } = {}) {
   let pendingAttachments = []; // [{name, label}] queued by /attach for the next message
 
   const projects = listProjects();
-  console.log(chalk.bold('\n◆ Ashmero Control — chat'));
+  console.log(chalk.bold('\n◆ Phase Orchestrator — chat'));
   console.log(chalk.dim(`${projects.length} project(s): ${projects.map((p) => p.name).join(', ') || '(none)'}`));
   if (threadId) console.log(chalk.dim(`resuming thread #${threadId}${thread.title ? ` — ${thread.title}` : ''} (use /new for a fresh one)`));
   if (focusProject) console.log(chalk.dim(`focus project: ${focusProject}`));

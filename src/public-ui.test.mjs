@@ -76,7 +76,7 @@ test('brief editor protects concurrent and unsaved work', async () => {
   assert.match(brief, /e\.status === 409/);
   assert.match(brief, /beforeunload/);
   assert.match(brief, /registerNavigationGuard/);
-  assert.match(brief, /ashmero_brief_drafts_v1/);
+  assert.match(brief, /orchestrator_brief_drafts_v1/);
   assert.match(brief, /persistDraft/);
   assert.match(router, /export function registerNavigationGuard/);
 });
@@ -144,7 +144,7 @@ test('read surfaces fence stale responses and unscoped activity cannot navigate'
 
 test('inbox drafts persist per project and bulk promotion is sequential with row errors', async () => {
   const inboxSource = await source('js/components/tabs/InboxTab.js');
-  assert.match(inboxSource, /ashmero:inbox-draft:v1:/);
+  assert.match(inboxSource, /orchestrator:inbox-draft:v1:/);
   assert.match(inboxSource, /localStorage\.setItem\(key/);
   assert.match(inboxSource, /beforeUnmount\(\)[\s\S]*persistDraft/);
   assert.match(inboxSource, /item\.priority \|\| 'unassigned'/);

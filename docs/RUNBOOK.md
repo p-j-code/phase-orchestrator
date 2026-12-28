@@ -3,7 +3,7 @@
 ## First-time setup
 
 ```bash
-cd ~/dev/ashmero-orchestrator
+cd ~/dev/phase-orchestrator
 npm install
 npm run init                    # creates ~/.phase-orchestrator/user.json
 bash scripts/preflight.sh       # confirms Max plan + no API key leak

@@ -21,7 +21,7 @@ suggestions.
 ### 2. Configure the orchestrator
 
 ```bash
-cd ashmero-orchestrator
+cd phase-orchestrator
 npm install                        # installs grammy + express (new deps)
 npm run migrate-all                # creates all required SQLite tables
 npm run bot-setup -- --token "<paste-bot-token-here>"

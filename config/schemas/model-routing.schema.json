@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://ashmero.com/orchestrator/schemas/model-routing.json",
+  "$id": "https://github.com/p-j-code/phase-orchestrator/config/schemas/model-routing.json",
   "title": "Model Routing Rules",
   "type": "object",
   "required": ["$schema_version"],

@@ -6,8 +6,8 @@ import path from 'node:path';
 
 process.env.DB_PATH = ':memory:';
 process.env.ORCHESTRATOR_SKIP_TRUST = '1';
-process.env.ASHMERO_ROLE = 'mac';
-process.env.ASHMERO_HOST_ID = 'mac';
+process.env.ORCHESTRATOR_ROLE = 'mac';
+process.env.ORCHESTRATOR_HOST_ID = 'mac';
 
 const {
   assertProviderCircuitClosed,
@@ -140,7 +140,7 @@ test('issue auto-fix is opt-in and provider suppression always wins', () => {
     cfg: { chat: { issue_bridge: { auto_fix: true } } }, suppressAutoFix: true, env: {},
   }), false);
   assert.equal(shouldAutoFixIssue({
-    cfg: { chat: { issue_bridge: { auto_fix: true } } }, env: { ASHMERO_DISABLE_ISSUE_AUTOFIX: '1' },
+    cfg: { chat: { issue_bridge: { auto_fix: true } } }, env: { ORCHESTRATOR_DISABLE_ISSUE_AUTOFIX: '1' },
   }), false);
 });
 

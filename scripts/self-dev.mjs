@@ -83,7 +83,7 @@ async function main() {
   log(`HEAD before: ${shaBefore?.slice(0, 8) || 'unknown'}`);
 
   const prompt = [
-    'You are doing a maintenance/dev task on the Ashmero Orchestrator repo itself (your cwd is the repo root).',
+    'You are doing a maintenance/dev task on the Phase Orchestrator repo itself (your cwd is the repo root).',
     'Read CLAUDE.md first and follow its rules. Non-negotiable constraints:',
     '- NEVER modify anything under projects/ (workspaces and .guide dirs are owned by other agents).',
     '- Follow existing conventions (ESM, path.join, async fs, error messages naming the config layer).',

@@ -6,7 +6,7 @@ import { registerNavigationGuard, router } from '../../lib/router.js';
 import { api } from '../../lib/api.js';
 import { fmtDate } from '../../lib/format.js';
 
-const BRIEF_DRAFTS_KEY = 'ashmero_brief_drafts_v1';
+const BRIEF_DRAFTS_KEY = 'orchestrator_brief_drafts_v1';
 
 function readDrafts() {
   try {

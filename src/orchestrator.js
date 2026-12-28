@@ -1820,7 +1820,7 @@ program.command('web').description('Start the live web dashboard (default port 4
   .option('--host <h>', 'Bind host (use 0.0.0.0 to expose on LAN/NAS)', '127.0.0.1')
   .option('--dev', 'Enable dev mode: browser auto-reloads when src/public/ files change')
   .action(async (opts) => {
-    process.env.ASHMERO_UI_MODE = '1';
+    process.env.ORCHESTRATOR_UI_MODE = '1';
     const { startWebUi } = await import('./web-ui.js');
     const port = parseInt(opts.port, 10) || 4242;
     const host = opts.host || '127.0.0.1';

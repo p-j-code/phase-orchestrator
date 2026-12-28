@@ -47,7 +47,7 @@ const ESCALATION_APPLICABLE_TASKS = new Set(['dev-execution', 'fix-execution']);
 const RETRO_ALLOWED_TOOLS = Object.freeze(['Read']);
 
 const RETRO_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's retrospective analyst. You are invoked periodically ` +
+  `You are the Phase Orchestrator's retrospective analyst. You are invoked periodically ` +
   `to turn one project's own telemetry (already aggregated for you) into concrete, ` +
   `evidence-backed config tuning proposals. You have no need for tools — everything you ` +
   `need is embedded in the prompt. Your entire reply becomes the report file verbatim: no ` +

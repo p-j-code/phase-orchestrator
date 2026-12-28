@@ -38,11 +38,11 @@ test('self-heal uses the normal runner configuration with bounded tools, turns, 
 });
 
 test('self-heal cleanup restores tracked and removes newly-created model changes', async () => {
-  const repo = await fs.mkdtemp(path.join(os.tmpdir(), 'ashmero-self-heal-cleanup-'));
+  const repo = await fs.mkdtemp(path.join(os.tmpdir(), 'orchestrator-self-heal-cleanup-'));
   try {
     assert.equal((await runGit(repo, ['init'])).ok, true);
     await runGit(repo, ['config', 'user.email', 'test@example.invalid']);
-    await runGit(repo, ['config', 'user.name', 'Ashmero Test']);
+    await runGit(repo, ['config', 'user.name', 'Orchestrator Test']);
     await fs.mkdir(path.join(repo, 'src'), { recursive: true });
     await fs.writeFile(path.join(repo, 'src', 'tracked.js'), 'export const value = 1;\n');
     await runGit(repo, ['add', '--', 'src/tracked.js']);

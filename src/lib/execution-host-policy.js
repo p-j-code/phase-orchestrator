@@ -3,7 +3,7 @@
 // Mac and NAS installations use separate SQLite databases, so their provider
 // circuit breakers and heavy-call leases cannot coordinate with each other.
 // A small checked-in policy, deployed identically to both hosts, designates
-// the only role allowed to execute work. ASHMERO_ROLE identifies the current
+// the only role allowed to execute work. ORCHESTRATOR_ROLE identifies the current
 // installation; the explicit multi-host env override is intentionally noisy.
 
 import fs from 'node:fs/promises';
@@ -21,7 +21,7 @@ function normalizedRole(value, fallback = '') {
 }
 
 export function isExplicitMultiHostOptIn(env = process.env) {
-  return TRUE_VALUES.has(String(env.ASHMERO_ALLOW_MULTI_HOST_EXECUTION || '').trim().toLowerCase());
+  return TRUE_VALUES.has(String(env.ORCHESTRATOR_ALLOW_MULTI_HOST_EXECUTION || '').trim().toLowerCase());
 }
 
 /**
@@ -140,8 +140,8 @@ export async function assertExecutionHost({
   const policy = await readExecutionHostPolicy({ policyPath });
   const evaluation = evaluateExecutionHostPolicy({
     policy,
-    role: env.ASHMERO_ROLE || 'mac',
-    hostId: env.ASHMERO_HOST_ID || null,
+    role: env.ORCHESTRATOR_ROLE || 'mac',
+    hostId: env.ORCHESTRATOR_HOST_ID || null,
     allowMultiHost: isExplicitMultiHostOptIn(env),
   });
 
@@ -150,7 +150,7 @@ export async function assertExecutionHost({
       `[execution-host] Refusing ${entrypoint}: ${evaluation.reason}. ` +
       `Only one execution host may use this provider account. To move execution, update ` +
       `config/execution-host.json active_role/active_host_id and deploy that same file to every host. ` +
-      `ASHMERO_ALLOW_MULTI_HOST_EXECUTION=true is the explicit unsafe-concurrency opt-in.`,
+      `ORCHESTRATOR_ALLOW_MULTI_HOST_EXECUTION=true is the explicit unsafe-concurrency opt-in.`,
     );
     err.code = 'INACTIVE_EXECUTION_HOST';
     err.executionHost = evaluation;
@@ -177,8 +177,8 @@ export async function assertObserverForStatePull({
   const policy = await readExecutionHostPolicy({ policyPath });
   const evaluation = evaluateExecutionHostPolicy({
     policy,
-    role: env.ASHMERO_ROLE || 'mac',
-    hostId: env.ASHMERO_HOST_ID || null,
+    role: env.ORCHESTRATOR_ROLE || 'mac',
+    hostId: env.ORCHESTRATOR_HOST_ID || null,
     allowMultiHost: isExplicitMultiHostOptIn(env),
   });
   if (!evaluation.activeRole || !evaluation.activeHostId) {

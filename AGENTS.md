@@ -1,4 +1,4 @@
-# Ashmero Orchestrator — Repo Context
+# Phase Orchestrator — Repo Context
 
 This repo orchestrates phase-based development by spawning Claude Code subprocesses. When you are running inside this repo's root, you are likely doing meta-work on the orchestrator itself — not on a user project.
 

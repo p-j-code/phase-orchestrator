@@ -1,5 +1,5 @@
 {
-  "_comment": "Discord bot configuration for Ashmero Orchestrator. Copy this to config/discord.json and fill in your values.",
+  "_comment": "Discord bot configuration for Phase Orchestrator. Copy this to config/discord.json and fill in your values.",
   "_setup": [
     "1. Go to https://discord.com/developers/applications",
     "2. Create a New Application",

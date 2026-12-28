@@ -21,8 +21,8 @@ import { fileURLToPath } from 'node:url';
 
 // Keep state.js off the real DB (claude-runner imports it transitively).
 process.env.DB_PATH = ':memory:';
-process.env.ASHMERO_ROLE = 'mac';
-process.env.ASHMERO_HOST_ID = 'mac';
+process.env.ORCHESTRATOR_ROLE = 'mac';
+process.env.ORCHESTRATOR_HOST_ID = 'mac';
 // Keep runClaude's headless-trust write off the operator's real ~/.claude.json
 // — the fake-binary spawns below use temp cwds that must not get trusted for
 // real. The ensureWorkspaceTrust tests below re-enable it per call by passing

@@ -97,7 +97,7 @@ export const ORPHAN_GRACE_MS = 2000;
 // Fixed literal — byte-identical across every call by construction (no
 // interpolation), satisfying the P1 cache-discipline rule for systemPromptExtra.
 export const RUNTIME_QA_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's runtime QA agent. You are invoked once per run to ` +
+  `You are the Phase Orchestrator's runtime QA agent. You are invoked once per run to ` +
   `actually LAUNCH the already-built app and confirm it works at runtime — the acceptance ` +
   `checker and validators never start the process, so a project can reach ready-for-qa with ` +
   `an app that crashes on startup. Your job is to catch exactly that.\n\n` +

@@ -191,7 +191,7 @@ export function shouldStopForRecurringFindings(prevFingerprint, currentFingerpri
 //     round already ran against (title fingerprints equal — fixes are not
 //     landing). Gated behind audit.stop_on_recurring_findings (default true);
 //     false restores today's behavior. This stop lives ONLY in this chain
-//     loop — manual `ashmero audit` and single autoRun invocations never see it.
+//     loop — manual `node src/orchestrator.js audit` and single autoRun invocations never see it.
 // Nothing is shipped to main — everything stays in workspace/ on develop.
 //
 // Phase 34: extracted from executeJob with an optional deps seam (mirrors
@@ -786,7 +786,7 @@ export async function executeJob(job, notifier, deps = {}) {
       }
 
       case 'reset-brief': {
-        // Mirrors `ashmero reset-brief <project>` — refresh .guide/brief.md from
+        // Mirrors `node src/orchestrator.js reset-brief <project>` — refresh .guide/brief.md from
         // inputs/, archive the stale plan, rewind current_phase to 0. resetBrief
         // throws on guard failure (missing/empty/unresolved brief, in-progress),
         // which the outer try/catch turns into markJobFailed — never kills the

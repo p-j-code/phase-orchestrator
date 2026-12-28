@@ -1,7 +1,7 @@
 {
   "$schema_version": 1,
   "name": "react-native-mobile",
-  "description": "React Native mobile apps (e.g. Ashmero Karigar, Customer apps)",
+  "description": "React Native mobile apps (e.g. a staff app, a customer app)",
   "tech_hints": "React Native, TypeScript, Redux Saga, React Navigation",
   "overrides": {
     "tools": {

@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 process.env.DB_PATH = ':memory:';
-process.env.ASHMERO_ROLE = 'mac';
-process.env.ASHMERO_HOST_ID = 'mac';
+process.env.ORCHESTRATOR_ROLE = 'mac';
+process.env.ORCHESTRATOR_HOST_ID = 'mac';
 process.env.ORCHESTRATOR_SKIP_TRUST = '1';
 
 const state = await import('../state.js');

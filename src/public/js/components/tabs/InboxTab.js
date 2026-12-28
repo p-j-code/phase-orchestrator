@@ -110,7 +110,7 @@ export const InboxSection = {
     fmtAgo, statusMeta,
 
     draftKey(project = this.projectName) {
-      return project ? 'ashmero:inbox-draft:v1:' + encodeURIComponent(project) + ':' + this.kind : '';
+      return project ? 'orchestrator:inbox-draft:v1:' + encodeURIComponent(project) + ':' + this.kind : '';
     },
     persistDraft(project = this.projectName) {
       const key = this.draftKey(project);

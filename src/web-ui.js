@@ -790,8 +790,8 @@ export function createWebUiApp({ authToken, terminalEnabled = false } = {}) {
   app.get('/api/system/health', async (_req, res) => {
     try {
       const now = Date.now();
-      const currentRole = process.env.ASHMERO_ROLE || 'mac';
-      const currentHostId = process.env.ASHMERO_HOST_ID || (currentRole === 'mac' ? 'mac' : null);
+      const currentRole = process.env.ORCHESTRATOR_ROLE || 'mac';
+      const currentHostId = process.env.ORCHESTRATOR_HOST_ID || (currentRole === 'mac' ? 'mac' : null);
       const heartbeats = listWorkerHeartbeats().map((row) => {
         let activeJobs = [];
         try { activeJobs = JSON.parse(row.active_jobs || '[]'); } catch { /* corrupt telemetry only */ }

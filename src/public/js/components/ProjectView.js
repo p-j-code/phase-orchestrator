@@ -77,7 +77,7 @@ export default {
   },
   watch: {
     tab(v) {
-      try { localStorage.setItem('ashmero_tab_' + this.name, v); } catch { /* private mode */ }
+      try { localStorage.setItem('orchestrator_tab_' + this.name, v); } catch { /* private mode */ }
     },
   },
   methods: {

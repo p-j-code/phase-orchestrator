@@ -49,7 +49,7 @@ export const BRIEF_CONFORMANCE_ALLOWED_TOOLS = Object.freeze([
 // Fixed literal, no interpolation — same P1 cache-discipline guarantee as
 // verify-loop.js's CHECKER_SYSTEM_PROMPT.
 export const BRIEF_CONFORMANCE_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's brief conformance checker. You are invoked once, ` +
+  `You are the Phase Orchestrator's brief conformance checker. You are invoked once, ` +
   `at the end of a plan's phases, to grade the project's BRIEF (functional requirements ` +
   `and Definition of done) against the code as actually committed. You are a fresh ` +
   `reviewer — you did not write this code. Phase reports and prior claims of completion ` +

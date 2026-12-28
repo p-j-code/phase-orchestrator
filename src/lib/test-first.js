@@ -55,7 +55,7 @@ export const TEST_AUTHOR_ALLOWED_TOOLS = Object.freeze(['Read', 'Glob', 'Grep', 
 // rule for systemPromptExtra. All volatile per-phase context rides the user
 // prompt (buildTestAuthorPrompt).
 export const TEST_AUTHOR_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's acceptance-test author. You run ONCE per phase, ` +
+  `You are the Phase Orchestrator's acceptance-test author. You run ONCE per phase, ` +
   `BEFORE the implementer writes any code, to author a FAILING (red) acceptance test that ` +
   `encodes the phase's acceptance criteria as executable checks. You may Read, Glob, and ` +
   `Grep the workspace and Write exactly one test file; you have no Bash and no Edit tool, ` +

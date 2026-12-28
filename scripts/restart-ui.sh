@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Stops and restarts the Ashmero Web UI so all in-repo changes take effect.
+# Stops and restarts the web UI so all in-repo changes take effect.
 # Works in two modes:
-#   pm2  — if pm2 is running an 'ashmero-web' process, do a pm2 restart.
+#   pm2  — if pm2 is running a 'phase-orchestrator-web' process, do a pm2 restart.
 #   bare — kill whatever process owns port 4242 then re-exec the web command.
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PORT="${ASHMERO_PORT:-4242}"
+PORT="${ORCHESTRATOR_PORT:-4242}"
 
 # ── pm2 path ──────────────────────────────────────────────────────────────────
 if command -v pm2 &>/dev/null 2>&1; then
-  if pm2 list 2>/dev/null | grep -q 'ashmero-web'; then
-    echo "↻  Restarting ashmero-web via pm2..."
-    pm2 restart ashmero-web || true
-    echo "✓  Done. (run: pm2 logs ashmero-web)"
+  if pm2 list 2>/dev/null | grep -q 'phase-orchestrator-web'; then
+    echo "↻  Restarting phase-orchestrator-web via pm2..."
+    pm2 restart phase-orchestrator-web || true
+    echo "✓  Done. (run: pm2 logs phase-orchestrator-web)"
     exit 0
   fi
 fi

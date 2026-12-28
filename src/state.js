@@ -885,7 +885,7 @@ function migrate(db) {
   // ─── Autopilot approvals (Phase 85 — Portfolio autopilot P7a) ──────────────
   // Standing, ALWAYS-EXPIRING approvals for autopilot actions that
   // require_operator_approval_for (default ['brief']). A row is written by
-  // `ashmero autopilot approve <project> <action>` and consumed by
+  // `node src/orchestrator.js autopilot approve <project> <action>` and consumed by
   // portfolio-autopilot.js execute() — the ONLY gate that lets an autonomous
   // overnight 'brief' job enqueue. Every row carries an expiry: EITHER a
   // remaining_nights count (decremented on each night's use; default 1 =

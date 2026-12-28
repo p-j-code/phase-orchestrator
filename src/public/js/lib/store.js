@@ -11,7 +11,7 @@ let toastSeq = 0;
 let stream = null;
 let ticker = null;
 const debounceTimers = {};
-const RESTART_PROJECTS_KEY = 'ashmero_restart_projects';
+const RESTART_PROJECTS_KEY = 'orchestrator_restart_projects';
 
 const debounceFirstAt = {};
 const requestSeq = {};

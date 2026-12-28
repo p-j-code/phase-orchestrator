@@ -1,7 +1,7 @@
 // discuss command — launch a multi-agent discussion for a project topic.
 //
 // Usage:
-//   ashmero discuss <project> "<topic>" [--mode auto|medium|max] [--rounds N]
+//   node src/orchestrator.js discuss <project> "<topic>" [--mode auto|medium|max] [--rounds N]
 //
 // The discussion runs inline (streaming progress to terminal), updates the
 // project brief with the conclusion, then triggers auto-dev automatically.
@@ -27,7 +27,7 @@ export function registerDiscussCommand(program) {
       const proj = getProject(project);
       if (!proj) {
         console.error(chalk.red(`Project not found: ${project}`));
-        console.error(chalk.dim('Run: ashmero list  to see available projects'));
+        console.error(chalk.dim('Run: node src/orchestrator.js list  to see available projects'));
         process.exit(1);
       }
 

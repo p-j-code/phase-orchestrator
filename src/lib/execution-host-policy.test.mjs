@@ -28,20 +28,20 @@ test('multi-host execution requires an explicit policy or environment opt-in', (
 });
 
 test('startup guard fails closed on inactive role and loudly marks unsafe override', async (t) => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ashmero-host-policy-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'orchestrator-host-policy-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const policyPath = path.join(dir, 'policy.json');
   await fs.writeFile(policyPath, JSON.stringify({ active_role: 'nas', active_host_id: 'headless-1', allow_multi_host: false }));
 
   await assert.rejects(
-    assertExecutionHost({ policyPath, env: { ASHMERO_ROLE: 'mac' }, entrypoint: 'test worker' }),
+    assertExecutionHost({ policyPath, env: { ORCHESTRATOR_ROLE: 'mac' }, entrypoint: 'test worker' }),
     (err) => err.code === 'INACTIVE_EXECUTION_HOST' && /Refusing test worker/.test(err.message),
   );
 
   const warnings = [];
   const result = await assertExecutionHost({
     policyPath,
-    env: { ASHMERO_ROLE: 'mac', ASHMERO_ALLOW_MULTI_HOST_EXECUTION: 'true' },
+    env: { ORCHESTRATOR_ROLE: 'mac', ORCHESTRATOR_ALLOW_MULTI_HOST_EXECUTION: 'true' },
     entrypoint: 'test worker',
     warn: (message) => warnings.push(message),
   });
@@ -50,28 +50,28 @@ test('startup guard fails closed on inactive role and loudly marks unsafe overri
 });
 
 test('state pull is observer-only, including when multi-host override is set', async (t) => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ashmero-host-pull-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'orchestrator-host-pull-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const policyPath = path.join(dir, 'policy.json');
   await fs.writeFile(policyPath, JSON.stringify({ active_role: 'nas', active_host_id: 'headless-1', allow_multi_host: false }));
 
-  const observer = await assertObserverForStatePull({ policyPath, env: { ASHMERO_ROLE: 'mac' } });
+  const observer = await assertObserverForStatePull({ policyPath, env: { ORCHESTRATOR_ROLE: 'mac' } });
   assert.equal(observer.currentRole, 'mac');
 
   await assert.rejects(
-    assertObserverForStatePull({ policyPath, env: { ASHMERO_ROLE: 'nas', ASHMERO_HOST_ID: 'headless-1' } }),
+    assertObserverForStatePull({ policyPath, env: { ORCHESTRATOR_ROLE: 'nas', ORCHESTRATOR_HOST_ID: 'headless-1' } }),
     (err) => err.code === 'NAS_PULL_ACTIVE_EXECUTION_HOST',
   );
   await assert.rejects(
     assertObserverForStatePull({
       policyPath,
-      env: { ASHMERO_ROLE: 'mac', ASHMERO_ALLOW_MULTI_HOST_EXECUTION: '1' },
+      env: { ORCHESTRATOR_ROLE: 'mac', ORCHESTRATOR_ALLOW_MULTI_HOST_EXECUTION: '1' },
     }),
     (err) => err.code === 'NAS_PULL_ACTIVE_EXECUTION_HOST',
   );
   await fs.writeFile(policyPath, JSON.stringify({ active_role: 'nas' }));
   await assert.rejects(
-    assertObserverForStatePull({ policyPath, env: { ASHMERO_ROLE: 'mac' } }),
+    assertObserverForStatePull({ policyPath, env: { ORCHESTRATOR_ROLE: 'mac' } }),
     (err) => err.code === 'EXECUTION_HOST_POLICY_INVALID',
   );
 });

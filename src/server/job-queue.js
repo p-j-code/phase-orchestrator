@@ -882,8 +882,8 @@ export function heartbeatWorker({
   startedAt,
   capacity = 1,
   activeJobs = [],
-  hostId = process.env.ASHMERO_HOST_ID || ((process.env.ASHMERO_ROLE || 'mac') === 'mac' ? 'mac' : null),
-  role = process.env.ASHMERO_ROLE || 'mac',
+  hostId = process.env.ORCHESTRATOR_HOST_ID || ((process.env.ORCHESTRATOR_ROLE || 'mac') === 'mac' ? 'mac' : null),
+  role = process.env.ORCHESTRATOR_ROLE || 'mac',
   now = new Date(),
 } = {}) {
   const nowIso = now instanceof Date ? now.toISOString() : new Date(now).toISOString();

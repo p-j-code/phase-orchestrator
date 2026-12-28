@@ -17,8 +17,8 @@ import os from 'node:os';
 
 // In-memory DB before any state.js import (state reads DB_PATH at first getDb()).
 process.env.DB_PATH = ':memory:';
-process.env.ASHMERO_ROLE = 'mac';
-process.env.ASHMERO_HOST_ID = 'mac';
+process.env.ORCHESTRATOR_ROLE = 'mac';
+process.env.ORCHESTRATOR_HOST_ID = 'mac';
 // Keep runClaude's headless-trust write off the operator's real ~/.claude.json.
 process.env.ORCHESTRATOR_SKIP_TRUST = '1';
 

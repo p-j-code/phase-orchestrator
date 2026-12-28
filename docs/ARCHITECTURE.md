@@ -7,7 +7,7 @@ Orchestrator spawns `claude -p` subprocesses with different system prompts (guid
 ## Folder layout
 
 ```
-ashmero-orchestrator/
+phase-orchestrator/
 ├── ecosystem.config.cjs           # NAS PM2 topology: web + durable worker
 ├── config/
 │   ├── defaults.json              # shipped defaults (in repo)
@@ -162,11 +162,11 @@ credential, carrying no path semantics — the path-bearing `CLAUDE_*` vars stay
 Mac and NAS do not share a database, so their provider circuit/lease rows cannot
 provide cross-host admission. `config/execution-host.json` supplies the missing
 single-writer boundary: its checked-in `active_role` is deployed identically to
-both hosts and compared with the installation's `ASHMERO_ROLE`; `active_host_id`
-is separately compared with `ASHMERO_HOST_ID`, preventing a role typo from
+both hosts and compared with the installation's `ORCHESTRATOR_ROLE`; `active_host_id`
+is separately compared with `ORCHESTRATOR_HOST_ID`, preventing a role typo from
 claiming authority. Queue workers, bot executors, and the Claude runner fail
 closed on an inactive identity. The only
-bypass, `ASHMERO_ALLOW_MULTI_HOST_EXECUTION=true`, is explicit and warns that
+bypass, `ORCHESTRATOR_ALLOW_MULTI_HOST_EXECUTION=true`, is explicit and warns that
 provider usage can race. Changing authority without stopping the old executor
 and migrating its canonical DB is unsupported because it would fork state.
 
@@ -566,7 +566,7 @@ job on SIGTERM. A five-second `worker_heartbeats` update remains present even
 while the queue is idle, so the UI can distinguish a healthy idle consumer from
 an unconsumed queue. It deliberately needs no Telegram or Discord credential. The
 NAS `ecosystem.config.cjs` supervises two independent PM2 apps:
-`ashmero-web` serves the dashboard/API and `ashmero-worker` owns durable queue
+`phase-orchestrator-web` serves the dashboard/API and `phase-orchestrator-worker` owns durable queue
 execution. PM2 restarts either process after a crash or reboot; SQLite claim
 and lease invariants make it safe for a bot worker and the headless worker to
 coexist.
@@ -654,7 +654,7 @@ The pure planning + execution core for the overnight portfolio autopilot. **No s
 
 - **`plan(input)` — PURE** (no IO/DB/Date). `input = { projects:[{ name, status, pausedRun, queuedBriefs, bugInboxCount, approvedSuggestions, daysSinceLastAudit, predicted }], windowBudget, cfg }` → an ordered `[{ project, action, args, predicted_calls, reason, needs_approval }]`. Each project contributes **one** action — its highest-priority applicable one per `autopilot.priority_order` (`resume` > `brief` > `bugs` > `audit` > `suggestions`). Candidates are packed **greedily** (skip-and-continue) into `windowBudget − billing.window_headroom_min_calls` (P2's headroom margin, default 4), capped at `autopilot.max_projects_per_night` (default 3). `predicted_calls` uses the project's `predicted` estimate (number or per-action map) with a per-action config-constant fallback when there's no history. Actions in `autopilot.require_operator_approval_for` (default `['brief']`) get `needs_approval:true`.
 - **`execute(nightPlan)` — impure.** Non-approval jobs → `enqueueJob`. A `needs_approval` job enqueues **only** against a **valid, unexpired** standing approval (`autopilot_approvals`), consumed in the same transaction as the enqueue (fails **closed** if the enqueue throws). Returns `{ enqueued, recommendations, skipped }` — a missing/expired/exhausted approval reverts the action to a digest **recommendation**.
-- **Expiring approvals — the security core.** `autopilot_approvals` (created in `state.js` `migrate()`; backfilled by the idempotent `src/migrate-autopilot.js`, wired into `runMigrateAll`, honors `DB_PATH` via `getDb()`). Every row carries an expiry: a `remaining_nights` count (decremented per night; default `1` = single-use) **or** an `expires_at` ISO timestamp (invalid once passed). A row with **both bounds null is invalid** — an approval is never a permanent silent bypass. `last_consumed_night` (`YYYY-MM-DD`) makes a night's consumption idempotent (a second `execute()` the same night neither re-enqueues nor re-decrements). Rows are written by **`ashmero autopilot approve <project> <action> [--nights N | --until <ts>]`** (`src/commands/autopilot.js`, registered as a subcommand in `src/orchestrator.js` — never inlined). Config block `autopilot` (top-level, default `enabled:false`) has a schema mirror; **no `$schema_version` bump** (additive, absence reads as defaults).
+- **Expiring approvals — the security core.** `autopilot_approvals` (created in `state.js` `migrate()`; backfilled by the idempotent `src/migrate-autopilot.js`, wired into `runMigrateAll`, honors `DB_PATH` via `getDb()`). Every row carries an expiry: a `remaining_nights` count (decremented per night; default `1` = single-use) **or** an `expires_at` ISO timestamp (invalid once passed). A row with **both bounds null is invalid** — an approval is never a permanent silent bypass. `last_consumed_night` (`YYYY-MM-DD`) makes a night's consumption idempotent (a second `execute()` the same night neither re-enqueues nor re-decrements). Rows are written by **`node src/orchestrator.js autopilot approve <project> <action> [--nights N | --until <ts>]`** (`src/commands/autopilot.js`, registered as a subcommand in `src/orchestrator.js` — never inlined). Config block `autopilot` (top-level, default `enabled:false`) has a schema mirror; **no `$schema_version` bump** (additive, absence reads as defaults).
 
 ### Portfolio autopilot scheduler + morning digest (Phase 86 — P7b)
 
@@ -786,7 +786,7 @@ Handoff files are read from `path.join(guideRoot(projectDir), 'handoffs')`.
 
 **DB key:** the phases table is queried by `path.basename(projectDir)` (the orchestrator folder
 name), not by `pkg.name`. Projects whose `package.json` name differs from their folder name
-(e.g. folder `aorch`, pkg name `ashmero-orchestrator`) still get correct phase counts.
+(e.g. folder `aorch`, pkg name `phase-orchestrator`) still get correct phase counts.
 
 **ScanSnapshot fields:**
 `projectType`, `name`, `description`, `dependencies`, `scripts`, `hasBin`, `readmeExcerpt`,
@@ -890,7 +890,7 @@ commits, completed phase count/titles, open bug count, README excerpt, handoff e
 excerpt. `previousTitles` is injected as an "ALREADY SUGGESTED — do NOT repeat" block.
 
 **Claude invocation:** routes through `runClaude()` in `claude-runner.js` with `task='suggest-scan'`
-and `role='suggest'`. Model defaults to `cfg.model`; override with `ASHMERO_SUGGEST_MODEL` env var.
+and `role='suggest'`. Model defaults to `cfg.model`; override with `ORCHESTRATOR_SUGGEST_MODEL` env var.
 
 **Response parsing:** extracts the first `[…]` JSON array from stdout (Claude may add prose
 despite instructions); validates each item against `VALID_TYPES`, `VALID_CATS`, `VALID_EFFORTS`,
@@ -950,7 +950,7 @@ Pipeline passes: <N>
 ...
 
 ---
-*Generated by `ashmero suggest`. Re-run: `ashmero suggest <project> --rerun`*
+*Generated by `node src/orchestrator.js suggest`. Re-run: `node src/orchestrator.js suggest <project> --rerun`*
 ```
 
 Only `## Pass N` sections with at least one item are emitted. Items within a pass follow
@@ -1009,7 +1009,7 @@ unaffected.
 
 ## Web UI Dashboard (modular SPA)
 
-The web dashboard (`ashmero web`, default port 4242, `src/web-ui.js`) is a
+The web dashboard (`node src/orchestrator.js web`, default port 4242, `src/web-ui.js`) is a
 no-build Vue 3 single-page app served from `src/public/`. It replaced the former
 single-file `index.html` monolith with a module tree — `index.html` is now just a
 shell that loads `js/main.js` and the CSS. Vue itself is vendored locally
@@ -3353,7 +3353,7 @@ no changes to `auto-runner.js` at all.
 ## Chat control plane (v0.16)
 
 A conversational operator interface over the whole orchestrator: talk to it in the terminal
-(`ashmero chat [project]` / `npm run chat`) or the web UI (`#/chat`, ◆ Chat in the header,
+(`node src/orchestrator.js chat [project]` / `npm run chat`) or the web UI (`#/chat`, ◆ Chat in the header,
 `C` shortcut). "I have these features — queue briefs and run all", "log this bug on shop",
 "what's paused and why?" — the agent resolves that against live state and acts through
 control tools.

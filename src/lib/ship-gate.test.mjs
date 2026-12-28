@@ -32,7 +32,7 @@ function git(cwd, args) {
 
 function initRepo(dir, { branch = 'main' } = {}) {
   git(dir, ['init', '-q', '-b', branch]);
-  git(dir, ['config', 'user.email', 'test@ashmero.dev']);
+  git(dir, ['config', 'user.email', 'test@example.com']);
   git(dir, ['config', 'user.name', 'Test']);
   git(dir, ['config', 'commit.gpgsign', 'false']);
 }

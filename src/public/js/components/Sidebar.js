@@ -3,7 +3,7 @@ import { router, navigate, projectHash } from '../lib/router.js';
 import { fmtMoney, pct, runStateOf, runStateMeta, runIsStale } from '../lib/format.js';
 import { focusContained, handleContainedKey, isolateForOverlay } from '../lib/modal-a11y.js';
 
-const PREF_KEY = 'ashmero_sidebar';
+const PREF_KEY = 'orchestrator_sidebar';
 
 export default {
   name: 'Sidebar',

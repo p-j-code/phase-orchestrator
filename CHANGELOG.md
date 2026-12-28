@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Everything now uses the project's public name.** If you update an existing
+  install, these need a moment of your time:
+  - Settings that say which host this is now start with `ORCHESTRATOR_`:
+    `ORCHESTRATOR_ROLE`, `ORCHESTRATOR_HOST_ID` and
+    `ORCHESTRATOR_ALLOW_MULTI_HOST_EXECUTION`. Set them again **before**
+    starting a worker: a host without a role counts as the main one.
+  - The same goes for `ORCHESTRATOR_PORT`, `ORCHESTRATOR_SUGGEST_MODEL` and
+    `ORCHESTRATOR_DISABLE_ISSUE_AUTOFIX`.
+  - The pm2 processes are now `phase-orchestrator-web` and
+    `phase-orchestrator-worker`. Delete the old ones first.
+  - The dashboard asks for its token once more.
+
 ## [0.14.48] — 2026-06-14 — incremental audits can no longer go blind
 
 ### Fixed
@@ -3248,7 +3264,7 @@ the dev agent from racing the orchestrator's push.
 
 - **Push failure surfaces only in stdout/journalctl**, not in real-time
   Telegram notifications. If you're running under systemd, `journalctl -u
-  ashmero-orchestrator | grep "Push failed"` catches them. Adding live
+  phase-orchestrator | grep "Push failed"` catches them. Adding live
   Telegram notification for push failures is a v0.13.1 candidate.
 - **Per-fix SHAs are not stored** — only per-phase. There's no `fixes`
   table to hold them. Fixes still get committed + pushed; the SHA just
@@ -3329,7 +3345,7 @@ the dev agent from racing the orchestrator's push.
 ---
 
 
-All notable changes to the Ashmero Orchestrator. Each version shipped as a complete drop-in zip.
+All notable changes to the Phase Orchestrator. Each version shipped as a complete drop-in zip.
 
 ## [0.12.1] — 2026-05-24
 
@@ -3351,7 +3367,7 @@ For billflow-tds specifically (8/8 phases done, bug round 4 in-progress), the au
 ---
 
 
-All notable changes to the Ashmero Orchestrator. Each version shipped as a complete drop-in zip.
+All notable changes to the Phase Orchestrator. Each version shipped as a complete drop-in zip.
 
 ## [0.12.0] — 2026-05-24
 
@@ -3411,7 +3427,7 @@ Four levels: `critical | major | minor | unassigned`. The `bug_inbox` view in `/
 ---
 
 
-All notable changes to the Ashmero Orchestrator. Each version shipped as a complete drop-in zip.
+All notable changes to the Phase Orchestrator. Each version shipped as a complete drop-in zip.
 
 ## [0.11.6] — 2026-05-24
 

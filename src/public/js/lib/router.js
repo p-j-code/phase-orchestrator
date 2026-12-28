@@ -3,7 +3,7 @@
 
 import { reactive } from '../../vendor/vue.esm-browser.prod.js';
 
-const ROUTE_KEY = 'ashmero_route';
+const ROUTE_KEY = 'orchestrator_route';
 const navigationGuards = new Set();
 let lastAppliedHash = '#/';
 let approvedHash = null;
@@ -70,7 +70,7 @@ export function projectHash(name, tab = null) {
   // Next Actions → Brief) still pass it explicitly.
   if (tab == null) {
     try {
-      const saved = localStorage.getItem('ashmero_tab_' + name);
+      const saved = localStorage.getItem('orchestrator_tab_' + name);
       tab = TABS.includes(saved) ? saved : 'overview';
     } catch {
       tab = 'overview';

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 test('state replacement suspension closes the handle and prevents a lazy reopen race', async (t) => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ashmero-state-suspend-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'orchestrator-state-suspend-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   process.env.DB_PATH = path.join(dir, 'state.db');
   const { getDb, closeDb, suspendDbAccess, resumeDbAccess } = await import('./state.js');

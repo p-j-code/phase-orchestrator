@@ -172,7 +172,7 @@ Guidelines:
 // ─── Claude invocation ────────────────────────────────────────────────────────
 
 async function _callClaude(prompt, projectName, cfg) {
-  const model = process.env.ASHMERO_SUGGEST_MODEL || cfg.model;
+  const model = process.env.ORCHESTRATOR_SUGGEST_MODEL || cfg.model;
   const modelCfg = model !== cfg.model ? { ...cfg, model } : cfg;
 
   const result = await runClaude({

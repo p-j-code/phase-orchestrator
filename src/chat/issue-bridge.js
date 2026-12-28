@@ -16,7 +16,7 @@ const DEDUPE_WINDOW_MS = 6 * 60 * 60 * 1000; // one thread per (project, kind) p
 
 export function shouldAutoFixIssue({ cfg = {}, suppressAutoFix = false, env = process.env } = {}) {
   return !suppressAutoFix
-    && env.ASHMERO_DISABLE_ISSUE_AUTOFIX !== '1'
+    && env.ORCHESTRATOR_DISABLE_ISSUE_AUTOFIX !== '1'
     && cfg.chat?.issue_bridge?.auto_fix === true;
 }
 

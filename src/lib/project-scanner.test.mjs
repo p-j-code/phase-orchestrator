@@ -119,7 +119,7 @@ test('Real layout — workspace/package.json react deps → frontend; handoffExc
   await mkdir(path.join(dir, '.guide', 'handoffs'), { recursive: true });
 
   await writeFile(path.join(dir, 'workspace', 'package.json'), JSON.stringify({
-    name: 'ashmero-frontend',
+    name: 'sample-frontend',
     dependencies: { react: '^18.0.0', vite: '^5.0.0' },
   }));
 
@@ -155,20 +155,20 @@ test('Real layout — workspace/package.json express-only → api', async () => 
 });
 
 test('Real layout — DB key uses basename not pkg.name', async () => {
-  // Folder name = 'aorch', pkg.name = 'ashmero-orchestrator' — they differ.
+  // Folder name = 'aorch', pkg.name = 'phase-orchestrator' — they differ.
   // completedPhases should query by 'aorch' (basename), returning 0 from the empty test DB.
   const dir = await makeTmpDir();
   await mkdir(path.join(dir, 'workspace'), { recursive: true });
 
   await writeFile(path.join(dir, 'workspace', 'package.json'), JSON.stringify({
-    name: 'ashmero-orchestrator',
+    name: 'phase-orchestrator',
     dependencies: { commander: '^11.0.0' },
   }));
 
   const snapshot = await scanProject(dir);
 
   // snapshot.name is set from pkg.name for display
-  assert.equal(snapshot.name, 'ashmero-orchestrator');
+  assert.equal(snapshot.name, 'phase-orchestrator');
   // But DB phases query used basename(dir) — no rows → completedPhases stays 0
   assert.equal(snapshot.completedPhases, 0);
   // Classification still works correctly from workspace/package.json

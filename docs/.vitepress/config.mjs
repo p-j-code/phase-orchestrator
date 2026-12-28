@@ -11,7 +11,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid';
 //   npm run docs:preview   — serve the built site
 
 export default withMermaid(defineConfig({
-  title: 'Ashmero Orchestrator',
+  title: 'Phase Orchestrator',
   description: 'Self-driving Claude development orchestrator — docs',
 
   // Pretty URLs (/PLAYBOOK instead of /PLAYBOOK.html). Set false if you
@@ -105,19 +105,19 @@ export default withMermaid(defineConfig({
     },
 
     footer: {
-      message: 'Internal docs — Ashmero Orchestrator',
+      message: 'Internal docs — Phase Orchestrator',
       copyright: '',
     },
 
     // The little "Edit this page" link can point at your repo's blob URL.
     // Leave commented until you fill in your repo path.
     // editLink: {
-    //   pattern: 'https://github.com/p-j-code/ashmero-orchestrator/edit/main/docs/:path',
+    //   pattern: 'https://github.com/p-j-code/phase-orchestrator/edit/main/docs/:path',
     //   text: 'Edit this page on GitHub',
     // },
 
     socialLinks: [
-      // { icon: 'github', link: 'https://github.com/p-j-code/ashmero-orchestrator' },
+      // { icon: 'github', link: 'https://github.com/p-j-code/phase-orchestrator' },
     ],
   },
 

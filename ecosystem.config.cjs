@@ -14,10 +14,10 @@ const shared = {
   max_memory_restart: '4G',
   time: true,
   // Execution-host identity is deliberately NOT set here. This file is checked
-  // in and rsynced to every host, so hardcoding ASHMERO_ROLE=nas would make any
+  // in and rsynced to every host, so hardcoding ORCHESTRATOR_ROLE=nas would make any
   // host that runs `pm2 start ecosystem.config.cjs` a second executor against
   // the shared provider account — defeating the single-writer policy. Identity
-  // is host-local instead: set ASHMERO_ROLE/ASHMERO_HOST_ID in that
+  // is host-local instead: set ORCHESTRATOR_ROLE/ORCHESTRATOR_HOST_ID in that
   // host's .env (loaded at startup by src/lib/env-file.js). A host without
   // those keys resolves to role 'mac' and correctly fails closed.
   env: { NODE_ENV: 'production' },
@@ -27,13 +27,13 @@ module.exports = {
   apps: [
     {
       ...shared,
-      name: 'ashmero-web',
+      name: 'phase-orchestrator-web',
       script: path.join(cwd, 'src', 'orchestrator.js'),
       args: 'web --host 0.0.0.0',
     },
     {
       ...shared,
-      name: 'ashmero-worker',
+      name: 'phase-orchestrator-worker',
       script: path.join(cwd, 'src', 'worker.js'),
     },
   ],

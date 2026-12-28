@@ -1,4 +1,4 @@
-/* Ashmero UI v2 — reset, body, keyframes, primitives. */
+/* Dashboard UI v2 — reset, body, keyframes, primitives. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body { height: 100%; }

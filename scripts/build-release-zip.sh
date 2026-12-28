@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build-release-zip.sh — reproducible release-zip builder for Ashmero
+# build-release-zip.sh — reproducible release-zip builder for Phase Orchestrator
 # Orchestrator. Replaces the ad-hoc `zip -r` flow that produced the defective
 # v0.13.0 → v0.14.5 zips.
 #

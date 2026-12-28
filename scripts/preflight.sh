@@ -5,7 +5,7 @@
 set -e
 
 echo "═══════════════════════════════════════════════════════════"
-echo "  Ashmero Orchestrator — Preflight Check"
+echo "  Phase Orchestrator — Preflight Check"
 echo "═══════════════════════════════════════════════════════════"
 echo
 

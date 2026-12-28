@@ -4159,7 +4159,7 @@ One commit when done. Message format: phase-${n}: <one-line summary>${scoutBlock
 // like verify-loop.js's persistVerdict).
 
 export const PHASE_SCOUT_SYSTEM_PROMPT =
-  `You are the Ashmero Orchestrator's phase scout. You run concurrently with the ` +
+  `You are the Phase Orchestrator's phase scout. You run concurrently with the ` +
   `dev agent working on the CURRENT phase, speculatively mapping the NEXT phase's ` +
   `likely files before that phase starts. You are strictly read-only: you have no ` +
   `Write, Edit, or unrestricted Bash tool and cannot modify the workspace in any ` +

@@ -909,7 +909,7 @@ export const handleSuggest = requireAuth(async (ctx) => {
 // ─── /newbrief <project> ────────────────────────────────────────────────────
 //
 // Preview the staged inputs/brief.md and offer to reset .guide/brief.md from it
-// (archive old plan, rewind to phase 0). Mirrors `ashmero reset-brief`.
+// (archive old plan, rewind to phase 0). Mirrors `node src/orchestrator.js reset-brief`.
 // Callback prefixes: nb:go | nb:show | nb:cancel — dispatched to
 // handleNewbriefCallback in telegram-parity-handlers.js.
 export const handleNewbrief = requireAuth(async (ctx) => {

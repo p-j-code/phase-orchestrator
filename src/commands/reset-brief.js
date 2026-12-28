@@ -31,7 +31,7 @@ export async function resetBrief(projectName, opts = {}) {
   // 1. Resolve project
   const project = getProject(projectName);
   if (!project) {
-    throw new Error(`project "${projectName}" not found. Run: ashmero list`);
+    throw new Error(`project "${projectName}" not found. Run: node src/orchestrator.js list`);
   }
   const projDir = path.join(opts.projectsDir || PROJECTS_DIR, projectName);
 
@@ -58,7 +58,7 @@ export async function resetBrief(projectName, opts = {}) {
 
   // 4. In-progress guard
   if (project.status === 'in-progress') {
-    throw new Error(`pipeline is currently running for "${projectName}". Abort it first: ashmero abort ${projectName}`);
+    throw new Error(`pipeline is currently running for "${projectName}". Abort it first: node src/orchestrator.js abort ${projectName}`);
   }
 
   // 4b. --no-archive + --go conflict guard: if a stale plan exists and we have no backup,

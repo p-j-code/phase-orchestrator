@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://ashmero.com/orchestrator/schemas/project.json",
+  "$id": "https://github.com/p-j-code/phase-orchestrator/config/schemas/project.json",
   "title": "Project Config",
   "type": "object",
   "required": ["$schema_version", "name", "created_at"],

@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "Ashmero Orchestrator"
+  name: "Phase Orchestrator"
   text: "Self-driving Claude development"
   tagline: "Build, audit, fix, ship — from your phone."
   image:

@@ -55,7 +55,7 @@ const DEFAULT_GLOBAL_INJECT_TOP_K = 3;
 const DEFAULT_GLOBAL_FIRST_PHASES = 3;
 const DEFAULT_GLOBAL_MAX_LINES = 200;
 
-// Cross-project global lessons live BESIDE user.json (~/.ashmero-orchestrator/),
+// Cross-project global lessons live BESIDE user.json (~/.phase-orchestrator/),
 // not under any single project's .guide/ — they are shared across every project.
 // Env override is the test seam (mirrors the DB_PATH=':memory:' pattern the
 // suite already uses), resolved lazily on every call so a test can set it after
@@ -63,7 +63,7 @@ const DEFAULT_GLOBAL_MAX_LINES = 200;
 // same os.homedir()-based resolution config-resolver.js uses for user.json.
 export function globalLessonsPath() {
   return process.env.AORCH_GLOBAL_LESSONS_PATH
-    || path.join(os.homedir(), '.ashmero-orchestrator', 'global-lessons.jsonl');
+    || path.join(os.homedir(), '.phase-orchestrator', 'global-lessons.jsonl');
 }
 
 async function readTextSafe(p) {
@@ -190,7 +190,7 @@ export function selectRelevantLessons(entries, phaseMeta, topK = DEFAULT_INJECT_
 
 // ─── Cross-project global lessons (Phase 80 / brief 05 P3) ──────────────────
 //
-// A shared ~/.ashmero-orchestrator/global-lessons.jsonl of generalizable
+// A shared ~/.phase-orchestrator/global-lessons.jsonl of generalizable
 // lessons distilled from EVERY project, each row { ts, project, tags, lesson,
 // last_matched }. It is written by finalizeDistillation() (parsing the
 // lessons-distill artifact's ## GENERAL section) and injected — sanitised — at

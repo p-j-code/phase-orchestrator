@@ -1,6 +1,6 @@
 // autopilot command (Phase 85 — P7a).
 //
-// `ashmero autopilot approve <project> <action> [--nights N | --until <ts>]`
+// `node src/orchestrator.js autopilot approve <project> <action> [--nights N | --until <ts>]`
 // writes a standing, ALWAYS-EXPIRING approval row (autopilot_approvals) that
 // portfolio-autopilot.js execute() consumes as the sole gate for an autonomous
 // overnight brief job. Default (neither flag): a single night (remaining_nights

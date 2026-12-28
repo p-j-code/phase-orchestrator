@@ -135,10 +135,10 @@ export function composeDigest({ autoRuns = [], healing = [], jobs = [], recommen
   lines.push('', '→ Recommended next actions');
   const next = [];
   for (const rec of recommendations) {
-    next.push(`  ashmero autopilot approve ${rec.project} ${rec.action}   # then it runs the next night`);
+    next.push(`  node src/orchestrator.js autopilot approve ${rec.project} ${rec.action}   # then it runs the next night`);
   }
-  for (const j of failedJobs) next.push(`  ashmero resume ${j.project}   # ${j.action} failed overnight`);
-  for (const r of pausedRuns) next.push(`  ashmero resume ${r.project}   # run paused overnight`);
+  for (const j of failedJobs) next.push(`  node src/orchestrator.js resume ${j.project}   # ${j.action} failed overnight`);
+  for (const r of pausedRuns) next.push(`  node src/orchestrator.js resume ${r.project}   # run paused overnight`);
   if (!next.length) next.push('  nothing — the fleet is idle or clean.');
   lines.push(...next);
 

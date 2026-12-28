@@ -942,7 +942,7 @@ singleton `autopilot` table makes a mid-night restart a no-op, never a double-pl
 
 **Approvals** — an autonomous overnight **brief** is the one action never run
 silently. It enqueues only against a **valid, unexpired standing approval**
-(`ashmero autopilot approve <project> <action> [--nights N | --until <ts>]`), which
+(`node src/orchestrator.js autopilot approve <project> <action> [--nights N | --until <ts>]`), which
 is consumed for that night; once exhausted the action reverts to a digest
 **recommendation**. Every approval carries an expiry — it is never a permanent
 silent bypass.
