@@ -32,14 +32,17 @@ export function preventSleep() {
   _refCount += 1;
   if (_proc) return;
   try {
-    _proc = spawn('caffeinate', ['-i', '-s'], { stdio: 'ignore', detached: false });
-    _proc.on('exit', () => { _proc = null; });
-    _proc.on('error', (err) => {
+    const proc = spawn('caffeinate', ['-i', '-s'], { stdio: 'ignore', detached: false });
+    _proc = proc;
+    // These events can arrive after a newer caffeinate has replaced this one. Leave that one alone.
+    const forget = () => { if (_proc === proc) _proc = null; };
+    proc.on('exit', forget);
+    proc.on('error', (err) => {
       if (!_warned) {
         console.warn(chalk.yellow(`[wake-lock] caffeinate unavailable: ${err.message}`));
         _warned = true;
       }
-      _proc = null;
+      forget();
     });
     if (!_registered) {
       _registered = true;
