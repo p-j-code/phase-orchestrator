@@ -16,6 +16,13 @@
     `phase-orchestrator-worker`. Delete the old ones first.
   - The dashboard asks for its token once more.
 
+### Fixed
+
+- **Your Mac can go back to sleep after a run.** If one Claude call ended just as
+  the next one started, the app could lose track of the helper that keeps the
+  Mac awake (`caffeinate`). The helper was then never stopped, and the app
+  itself could fail to exit. *(wake-lock.js)*
+
 ## [0.14.48] — 2026-06-14 — incremental audits can no longer go blind
 
 ### Fixed
