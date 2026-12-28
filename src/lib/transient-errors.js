@@ -68,6 +68,64 @@ export function isProviderRateLimitError(text) {
   return text ? PROVIDER_RATE_LIMIT_RE.test(String(text)) : false;
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Only region names ("Europe/London") and UTC/GMT are trusted. Short codes are
+// ambiguous, and Intl accepts some with the wrong meaning: it reads BST as
+// Bangladesh and AST as Alaska.
+const ZONE_NAME_RE = /^(?:UTC|GMT|[a-z_]+(?:\/[a-z0-9_+-]+)+)$/i;
+
+/** Returns epoch ms → that zone's clock reading (as if it were UTC), or null for an unknown zone. */
+function clockInZone(timeZone) {
+  if (!ZONE_NAME_RE.test(timeZone)) return null;
+  let format;
+  try {
+    format = new Intl.DateTimeFormat('en-US', {
+      timeZone, hourCycle: 'h23',
+      year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric',
+    });
+  } catch {
+    return null; // Intl throws RangeError for a zone it does not know
+  }
+  return (ms) => {
+    const p = Object.fromEntries(format.formatToParts(ms).map((part) => [part.type, Number(part.value)]));
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  };
+}
+
+/** The next moment after nowMs when the zone's clock shows hour:minute, or null for an unknown zone. */
+function nextClockTime({ hour, minute, timeZone, nowMs }) {
+  const clock = clockInZone(timeZone);
+  if (!clock) return null;
+  const today = new Date(clock(nowMs));
+  // Two days ahead covers a time that a clock change skips tomorrow.
+  for (let day = 0; day <= 2; day += 1) {
+    const wanted = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + day, hour, minute);
+    // Try the UTC offset from a day before and a day after: they differ around
+    // a clock change, and only a right one makes the clock show the wanted time.
+    const matches = [wanted - DAY_MS, wanted + DAY_MS]
+      .map((nearby) => wanted - (clock(nearby) - nearby))
+      .filter((ms) => ms > nowMs && clock(ms) === wanted);
+    if (matches.length) return Math.min(...matches);
+  }
+  return null;
+}
+
+/**
+ * Parse Claude's prose reset time, such as "resets 6:30pm (America/New_York)",
+ * as epoch milliseconds. A missing or unknown zone returns null: a guess can be
+ * wrong by most of a day, while null makes callers wait their short fallback
+ * cooldown and then ask the provider again.
+ */
+export function extractHumanResetAt(text, { nowMs = Date.now() } = {}) {
+  if (!text) return null;
+  const match = String(text).match(/\bresets?\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*\(([^()]+)\)/i);
+  if (!match) return null;
+  const hour = (Number(match[1]) % 12) + (match[3].toLowerCase() === 'pm' ? 12 : 0);
+  return nextClockTime({ hour, minute: Number(match[2] || 0), timeZone: match[4].trim(), nowMs });
+}
+
 /**
  * Extract the provider's advertised reset time as epoch milliseconds.
  * Claude currently emits either a JSON `resetsAt` Unix timestamp or prose such
@@ -85,20 +143,19 @@ export function extractProviderResetAt(text, { nowMs = Date.now() } = {}) {
     if (Number.isFinite(millis) && millis > nowMs) return millis;
   }
 
-  const human = value.match(/\bresets?\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
-  if (!human) return null;
-  let hour = Number(human[1]) % 12;
-  if (human[3].toLowerCase() === 'pm') hour += 12;
-  const minute = Number(human[2] || 0);
+  return extractHumanResetAt(value, { nowMs });
+}
 
-  // Claude's Max-plan message currently names Asia/Calcutta. It is a fixed
-  // UTC+05:30 zone, so this remains deterministic on NAS hosts in any TZ.
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Calcutta', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).formatToParts(new Date(nowMs))
-    .filter((part) => part.type !== 'literal')
-    .map((part) => [part.type, Number(part.value)]));
-  let candidate = Date.UTC(parts.year, parts.month - 1, parts.day, hour - 5, minute - 30);
-  if (candidate <= nowMs) candidate += 24 * 60 * 60 * 1000;
-  return candidate;
+/**
+ * Show a reset time to a person, e.g. "3:00 PM (America/New_York)". Defaults to
+ * the zone of the machine this runs on, which the TZ environment variable can
+ * override, and always names the zone so a remote reader is not misled.
+ */
+export function formatResetTime(ms, { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone } = {}) {
+  // Node reports undefined or "Etc/Unknown" when TZ is unusable, and runs in UTC.
+  const zone = timeZone && timeZone !== 'Etc/Unknown' ? timeZone : 'UTC';
+  const time = new Date(ms).toLocaleTimeString('en-US', {
+    timeZone: zone, hour: 'numeric', minute: '2-digit', hour12: true,
+  });
+  return `${time} (${zone})`;
 }

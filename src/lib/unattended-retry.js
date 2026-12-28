@@ -10,7 +10,12 @@
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import Database from 'better-sqlite3';
-import { isTransientError as canonicalIsTransientError, isProviderRateLimitError } from './transient-errors.js';
+import {
+  isTransientError as canonicalIsTransientError, isProviderRateLimitError,
+  extractHumanResetAt, formatResetTime,
+} from './transient-errors.js';
+
+export { extractHumanResetAt };
 
 // Transient Claude API error patterns — rate limit / overload / network.
 // 'rate_limit_event' and 'five_hour' match the real Anthropic Max-plan
@@ -32,37 +37,6 @@ export function extractResetsAt(text) {
   if (!text) return null;
   const m = String(text).match(/"resetsAt"\s*:\s*(\d+)/);
   return m ? Number(m[1]) : null;
-}
-
-/** Parse Claude's plain-text "resets 6pm (Asia/Calcutta)" fallback. */
-export function extractHumanResetAt(text, { nowMs = Date.now() } = {}) {
-  if (!text) return null;
-  const match = String(text).match(/\bresets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
-  if (!match) return null;
-
-  let hour = Number(match[1]) % 12;
-  if (match[3].toLowerCase() === 'pm') hour += 12;
-  const minute = Number(match[2] || 0);
-
-  const dateParts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Calcutta',
-      year: 'numeric', month: '2-digit', day: '2-digit',
-    }).formatToParts(new Date(nowMs))
-      .filter((part) => part.type !== 'literal')
-      .map((part) => [part.type, Number(part.value)]),
-  );
-
-  // Asia/Calcutta is fixed UTC+05:30 (no DST).
-  let candidate = Date.UTC(
-    dateParts.year,
-    dateParts.month - 1,
-    dateParts.day,
-    hour - 5,
-    minute - 30,
-  );
-  if (candidate <= nowMs) candidate += 24 * 60 * 60 * 1000;
-  return candidate;
 }
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -192,7 +166,7 @@ export async function waitForRateLimitReset(pauseReason, {
   const resetsAt = extractResetsAt(pauseReason);
   const humanResetAt = extractHumanResetAt(pauseReason, { nowMs: now() });
   const retryAtMs = getRateLimitRetryAt(pauseReason, { retryWaitMinutes, nowMs: now() });
-  const resetStr = new Date(retryAtMs).toLocaleTimeString('en-IN', { timeZone: 'Asia/Calcutta' });
+  const resetStr = formatResetTime(retryAtMs);
 
   log(`Rate limit hit — ${resetsAt || humanResetAt ? 'window resets' : 'no reset timestamp; retrying'} at ${resetStr}. Polling every 5min…`);
 
