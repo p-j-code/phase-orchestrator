@@ -23,6 +23,10 @@
 //
 // Run with: node --test src/lib/verify-report-mode.test.mjs
 
+// The test runner reads its results from stdout, and Node 22 sometimes loses its place when a test
+// file prints there too. What the code under test logs goes to stderr instead.
+console.log = (...args) => console.error(...args);
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
