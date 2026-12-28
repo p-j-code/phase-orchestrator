@@ -22,7 +22,7 @@ import {
   runClaude, withJobKey, killCurrent, clearCancellation,
 } from '../claude-runner.js';
 import { buildContextSnapshot, buildSelfContextSnapshot, statChatUpload } from './control-actions.js';
-import { isProviderRateLimitError, extractProviderResetAt } from '../lib/transient-errors.js';
+import { isProviderRateLimitError, extractProviderResetAt, formatResetTime } from '../lib/transient-errors.js';
 import { providerCircuitStatus } from '../lib/provider-circuit-breaker.js';
 import { CONTROL_SERVER_NAME, qualifiedControlToolNames } from '../mcp/control-tool-names.js';
 import {
@@ -43,7 +43,6 @@ function formatPauseMessage(msg) {
   if (!msg) return msg;
   return String(msg).replace(/\{"resetsAt":\s*(\d+)\}/, (_, ts) => {
     const ms = Number(ts) * 1000;
-    const resetDate = new Date(ms);
     const now = Date.now();
     const diffMs = ms - now;
     let when;
@@ -53,8 +52,7 @@ function formatPauseMessage(msg) {
       const mins = Math.ceil(diffMs / 60000);
       when = mins < 60 ? `in ${mins} min` : `in ${Math.round(mins / 6) / 10}h`;
     }
-    const timeStr = resetDate.toLocaleTimeString('en-IN', { timeZone: 'Asia/Calcutta', hour: '2-digit', minute: '2-digit', hour12: true });
-    return `(resets at ${timeStr} IST — ${when})`;
+    return `Resets at ${formatResetTime(ms)} — ${when}.`;
   });
 }
 
@@ -271,7 +269,7 @@ export async function sendChatMessage({ threadId = null, message, project = unde
       if (isTick) return { threadId, reply: '', skipped: 'rate-limited', rate_limited: true, resets_at: blockedUntilMs };
       addChatMessage({ thread_id: threadId, role: 'user', content: message });
       const until = blockedUntilMs
-        ? `${new Date(blockedUntilMs).toLocaleTimeString('en-IN', { timeZone: 'Asia/Calcutta', hour: '2-digit', minute: '2-digit', hour12: true })} IST`
+        ? formatResetTime(blockedUntilMs)
         : 'the window resets';
       const text = `⚠ Provider usage limit — chat is paused until ${until}. Your message is saved and will be included in the next turn.`;
       addChatMessage({ thread_id: threadId, role: 'system', content: text });
@@ -392,7 +390,7 @@ export async function sendChatMessage({ threadId = null, message, project = unde
     if (result.is_error && isProviderRateLimitError(providerErrText)) {
       const resetMs = extractProviderResetAt(providerErrText);
       const until = resetMs
-        ? `${new Date(resetMs).toLocaleTimeString('en-IN', { timeZone: 'Asia/Calcutta', hour: '2-digit', minute: '2-digit', hour12: true })} IST`
+        ? formatResetTime(resetMs)
         : 'the window resets';
       const text = `⚠ Provider usage limit — this turn was rejected; chat resumes after ${until}. Your message is saved and will be included in the next turn.`;
       addChatMessage({ thread_id: threadId, role: 'system', content: text, meta: { rate_limited: true, resets_at: resetMs || null } });
@@ -484,6 +482,7 @@ export const __chatTestHooks = {
     activeChatTurns.set(Number(threadId), { jobKey, startedAt: Date.now() });
   },
   resetTurns() { activeChatTurns.clear(); },
+  formatPauseMessage,
 };
 
 export function isThreadBusy(threadId) {

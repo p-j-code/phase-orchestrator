@@ -103,6 +103,16 @@ test('five-hour allowed_warning proactively opens until advertised reset', () =>
   }, { nowMs }), null, 'weekly warning does not replace the immediate five-hour gate');
 });
 
+test('a plain-text reset blocks until that time in its own zone, or for the cooldown if the zone is unknown', () => {
+  const nowMs = Date.parse('2026-12-28T16:00:00Z');
+  const known = tripProviderCircuitFromError(cfg, 'usage limit · resets 3pm (America/New_York)', { nowMs });
+  assert.equal(known.blocked_until_ms, Date.parse('2026-12-28T20:00:00Z'));
+
+  resetProviderCircuit(cfg);
+  const unknown = tripProviderCircuitFromError(cfg, 'usage limit · resets 3pm', { nowMs });
+  assert.equal(unknown.blocked_until_ms, nowMs + 30 * 60 * 1000);
+});
+
 test('runClaude trips on first structured provider rejection and blocks the next spawn', { timeout: 15000 }, async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'provider-breaker-runner-'));
   const counter = path.join(dir, 'counter.txt');

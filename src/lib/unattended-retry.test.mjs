@@ -54,6 +54,20 @@ test('plain-text provider reset time is interpreted in Asia/Calcutta', () => {
   );
 });
 
+test('plain-text provider reset time follows the zone it names', () => {
+  const nowMs = Date.parse('2026-12-28T16:00:00Z');
+  const reason = "You've hit your session limit · resets 3pm (America/New_York)";
+  assert.equal(extractHumanResetAt(reason, { nowMs }), Date.parse('2026-12-28T20:00:00Z'));
+  assert.equal(getRateLimitRetryAt(reason, { nowMs }), Date.parse('2026-12-28T20:00:00Z'));
+});
+
+test('a reset time without a usable zone waits the fallback cooldown', () => {
+  const nowMs = Date.parse('2026-12-28T16:00:00Z');
+  for (const reason of ['session limit · resets 3pm', 'session limit · resets 3pm (BST)']) {
+    assert.equal(getRateLimitRetryAt(reason, { retryWaitMinutes: 60, nowMs }), nowMs + 60 * 60 * 1000, reason);
+  }
+});
+
 test('a local billing-window pause is treated as a timed transient, not a terminal failure', () => {
   const reason = 'Paused: billing window exhausted — 40 calls in last 5h exceeds pause threshold (40). {"resetsAt": 12345}';
   assert.equal(
