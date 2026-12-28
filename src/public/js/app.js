@@ -88,7 +88,7 @@ export default {
     <!-- login gate -->
     <div v-if="!s.authed" class="login-wrap">
       <div class="card login-card" v-if="s.authChecked">
-        <div class="login-logo"><span class="app-logo-mark">◆</span> Ashmero</div>
+        <div class="login-logo"><span class="app-logo-mark">◆</span> Phase Orchestrator</div>
         <p class="dim small">Paste the auth token printed in the server console.</p>
         <input v-model="loginInput" type="password" class="input" placeholder="Auth token"
                @keydown.enter="doLogin" autofocus aria-label="Auth token">

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ashmero Orchestrator v0.3 — entry point.
+// Phase Orchestrator v0.3 — entry point.
 
 import { Command } from 'commander';
 import chalk from 'chalk';
@@ -41,7 +41,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 await loadDotEnv(path.join(REPO_ROOT, '.env'));
 
 const PROJECTS_DIR = path.join(REPO_ROOT, 'projects');
-const USER_CONFIG_DIR = path.join(os.homedir(), '.ashmero-orchestrator');
+const USER_CONFIG_DIR = path.join(os.homedir(), '.phase-orchestrator');
 const USER_CONFIG_PATH = path.join(USER_CONFIG_DIR, 'user.json');
 
 const program = new Command();
@@ -565,7 +565,7 @@ program.command('discuss <project> [topic]')
 
     // ── run ───────────────────────────────────────────────────────────────────
     if (!topic) {
-      console.error(chalk.red('Topic required. Usage: ashmero discuss <project> "<topic>" [--mode auto|medium|max]'));
+      console.error(chalk.red('Topic required. Usage: orchestrator discuss <project> "<topic>" [--mode auto|medium|max]'));
       console.error(chalk.dim('  Or use --list to see past discussions, --inspect <id> to review one.'));
       process.exit(1);
     }
@@ -601,7 +601,7 @@ program.command('discuss <project> [topic]')
         for (const q of conclusion.open_questions) console.log(`    • ${q}`);
         console.log('');
       }
-      console.log(chalk.dim(`  Brief updated. Inspect: ashmero discuss ${project} --inspect ${discId}`));
+      console.log(chalk.dim(`  Brief updated. Inspect: orchestrator discuss ${project} --inspect ${discId}`));
     } catch (err) {
       console.error(chalk.red(`\n  Discussion failed: ${err.message}`));
       if (process.env.DEBUG) console.error(err);
@@ -1825,7 +1825,7 @@ program.command('web').description('Start the live web dashboard (default port 4
     const port = parseInt(opts.port, 10) || 4242;
     const host = opts.host || '127.0.0.1';
     const { server } = await startWebUi({ port, host, dev: !!opts.dev });
-    console.log(chalk.green(`\n  ⬡  Ashmero Web UI`));
+    console.log(chalk.green(`\n  ⬡  Phase Orchestrator`));
     console.log(chalk.cyan(`     http://${host === '0.0.0.0' ? 'localhost' : host}:${port}\n`));
     if (opts.dev) console.log(chalk.dim('     dev mode: browser auto-reloads on file change\n'));
     const { killAll } = await import('./claude-runner.js');

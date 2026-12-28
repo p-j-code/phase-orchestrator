@@ -36,8 +36,8 @@ test('validateDenyRules: rejects a malformed rule and names the offending config
 
 test('validateDenyRules: rejects a non-string entry, naming the layer', () => {
   assert.throws(
-    () => validateDenyRules([42], 'user overrides (~/.ashmero-orchestrator/user.json)'),
-    /user overrides \(~\/\.ashmero-orchestrator\/user\.json\)/,
+    () => validateDenyRules([42], 'user overrides (~/.phase-orchestrator/user.json)'),
+    /user overrides \(~\/\.phase-orchestrator\/user\.json\)/,
   );
 });
 
@@ -88,8 +88,8 @@ test('validateTaskProfiles: rejects a non-array value for a task, naming the off
 
 test('validateTaskProfiles: rejects an array containing a non-string entry, naming the layer', () => {
   assert.throws(
-    () => validateTaskProfiles({ 'dev-execution': ['Read', 42] }, 'user overrides (~/.ashmero-orchestrator/user.json)'),
-    /user overrides \(~\/\.ashmero-orchestrator\/user\.json\)/,
+    () => validateTaskProfiles({ 'dev-execution': ['Read', 42] }, 'user overrides (~/.phase-orchestrator/user.json)'),
+    /user overrides \(~\/\.phase-orchestrator\/user\.json\)/,
   );
 });
 

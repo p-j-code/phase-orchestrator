@@ -30,7 +30,7 @@ export default {
       return `${this.cwdArg}/workspace`;
     },
     promptPrefix() {
-      if (this.cwdArg === '__root__') return '~/ashmero';
+      if (this.cwdArg === '__root__') return '~/phase-orchestrator';
       return `~/projects/${this.cwdArg}/workspace`;
     },
   },

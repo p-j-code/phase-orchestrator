@@ -5,7 +5,7 @@
 ```bash
 cd ~/dev/ashmero-orchestrator
 npm install
-npm run init                    # creates ~/.ashmero-orchestrator/user.json
+npm run init                    # creates ~/.phase-orchestrator/user.json
 bash scripts/preflight.sh       # confirms Max plan + no API key leak
 ```
 

@@ -181,7 +181,7 @@ export default {
       <button class="btn btn-ghost only-mobile" @click="toggleSidebar" aria-label="Toggle project list"
               aria-controls="project-sidebar" :aria-expanded="sidebarOpen ? 'true' : 'false'">☰</button>
       <button class="app-logo" @click="goHome" aria-label="Dashboard">
-        <span class="app-logo-mark">◆</span> Ashmero
+        <span class="app-logo-mark">◆</span> Phase Orchestrator
       </button>
 
       <div class="row hide-mobile" style="gap: var(--sp-4); margin-left: var(--sp-4)" v-if="stats">

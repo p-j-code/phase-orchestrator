@@ -78,7 +78,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DISCORD_CONFIG_PATH = path.join(REPO_ROOT, 'config', 'discord.json');
 const DISCORD_CONFIG_EXAMPLE_PATH = path.join(REPO_ROOT, 'config', 'discord.json.example');
-const USER_CONFIG_PATH = path.join(os.homedir(), '.ashmero-orchestrator', 'user.json');
+const USER_CONFIG_PATH = path.join(os.homedir(), '.phase-orchestrator', 'user.json');
 
 async function loadDiscordConfig() {
   // First-boot: copy example to live path if discord.json doesn't exist yet

@@ -1002,7 +1002,7 @@ export default {
         <div class="chat-msgs scroll-y grow" ref="scroll" role="log" aria-live="polite" aria-relevant="additions" :aria-busy="isWorking ? 'true' : 'false'">
           <div v-if="!messages.length" class="chat-empty">
             <div class="empty-icon" style="font-size: 28px">◆</div>
-            <div class="bold" style="margin: var(--sp-2) 0">Ashmero Control</div>
+            <div class="bold" style="margin: var(--sp-2) 0">Phase Orchestrator</div>
             <p class="dim small" style="max-width: 440px; text-align:center">
               Ask anything about your projects, or tell it what to do — capture bugs and requirements,
               queue briefs, plan, run dev phases, chain full builds, audit &amp; fix, resume paused runs.

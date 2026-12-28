@@ -2,7 +2,7 @@
 //
 // Layer order (lowest priority → highest):
 //   1. config/defaults.json
-//   2. ~/.ashmero-orchestrator/user.json
+//   2. ~/.phase-orchestrator/user.json
 //   3. projects/<name>/project.json (and any referenced profile)
 //   4. .guide/plan.json phase override (per phase)
 //
@@ -25,7 +25,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 
 const DEFAULTS_PATH = path.join(REPO_ROOT, 'config', 'defaults.json');
 const PROFILES_DIR = path.join(REPO_ROOT, 'config', 'profiles');
-const USER_CONFIG_DIR = path.join(os.homedir(), '.ashmero-orchestrator');
+const USER_CONFIG_DIR = path.join(os.homedir(), '.phase-orchestrator');
 const USER_CONFIG_PATH = path.join(USER_CONFIG_DIR, 'user.json');
 
 /**

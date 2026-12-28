@@ -86,7 +86,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const PROJECTS_DIR = path.join(REPO_ROOT, 'projects');
 const PROMPTS_DIR = path.join(REPO_ROOT, 'prompts');
-const USER_CONFIG_PATH = path.join(os.homedir(), '.ashmero-orchestrator', 'user.json');
+const USER_CONFIG_PATH = path.join(os.homedir(), '.phase-orchestrator', 'user.json');
 
 /** A rate-limit terminal state cannot benefit from an additional autopsy call. */
 export function shouldRunFailureAutopsy({ status, pauseKind, pauseReason }) {
@@ -4274,7 +4274,7 @@ export async function checkStaleBriefGuard(projDir) {
     return {
       kind:   'wait-for-human',
       reason: 'inputs/brief.md differs from .guide/brief.md — the active brief may be stale. '
-            + 'Run: ashmero reset-brief <project> --go   (or /newbrief <project> on Telegram)',
+            + 'Run: node src/orchestrator.js reset-brief <project> --go   (or /newbrief <project> on Telegram)',
     };
   }
   return null;

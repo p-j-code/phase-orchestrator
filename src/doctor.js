@@ -18,7 +18,7 @@ import Database from 'better-sqlite3';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const USER_CONFIG_PATH = path.join(os.homedir(), '.ashmero-orchestrator', 'user.json');
+const USER_CONFIG_PATH = path.join(os.homedir(), '.phase-orchestrator', 'user.json');
 const STATE_DB_PATH = path.join(REPO_ROOT, 'state', 'orchestrator.db');
 const LOGS_DIR = path.join(REPO_ROOT, 'logs');
 
@@ -84,7 +84,7 @@ async function checkClaudeBin(doc) {
   if (!claudeBin) {
     doc.fail('claude_bin not configured in user.json',
       'Cannot verify Claude Code version or auth status without knowing the binary location.',
-      'Run: npm run init  OR edit ~/.ashmero-orchestrator/user.json');
+      'Run: npm run init  OR edit ~/.phase-orchestrator/user.json');
     return null;
   }
 

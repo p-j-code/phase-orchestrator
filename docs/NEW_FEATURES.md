@@ -48,7 +48,7 @@ In `config/defaults.json`:
 }
 ```
 
-Override per-project in `projects/&lt;name&gt;/project.json` → `overrides.cleanup`. Disable per-host with `cleanup.enabled: false` in `~/.ashmero-orchestrator/user.json`.
+Override per-project in `projects/&lt;name&gt;/project.json` → `overrides.cleanup`. Disable per-host with `cleanup.enabled: false` in `~/.phase-orchestrator/user.json`.
 
 ### Safety contract
 
@@ -591,7 +591,7 @@ npm run qa-handoff -- <project> --round 4 [--with-steps]
 | `config/defaults.json` | Global defaults — cleanup, wake_lock, validators, billing, routing, auto-run, phases, review |
 | `config/model-routing.json` | Global routing rules (keywords + complexity thresholds) |
 | `config/profiles/*.json` | Reusable presets bundled by tech stack |
-| `~/.ashmero-orchestrator/user.json` | User-level overrides (per-host) |
+| `~/.phase-orchestrator/user.json` | User-level overrides (per-host) |
 | `projects/&lt;name&gt;/project.json` | Project-level overrides via `overrides.X` |
 | `projects/&lt;name&gt;/routing-extension.json` | Project-specific keyword rules |
 | `projects/&lt;name&gt;/validators.json` | Project-specific validators + rules |

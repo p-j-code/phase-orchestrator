@@ -76,7 +76,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const TELEGRAM_CONFIG_PATH = path.join(REPO_ROOT, 'config', 'telegram.json');
 const TELEGRAM_CONFIG_EXAMPLE_PATH = path.join(REPO_ROOT, 'config', 'telegram.json.example');
-const USER_CONFIG_PATH = path.join(os.homedir(), '.ashmero-orchestrator', 'user.json');
+const USER_CONFIG_PATH = path.join(os.homedir(), '.phase-orchestrator', 'user.json');
 
 async function loadTelegramConfig() {
   try {

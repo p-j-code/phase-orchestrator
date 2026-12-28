@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Orchestrator Server — entry point. Reads bot.provider from the resolved config
-// (defaults → ~/.ashmero-orchestrator/user.json cascade via config-resolver) and
+// (defaults → ~/.phase-orchestrator/user.json cascade via config-resolver) and
 // delegates to server-discord.js (Discord) or server-telegram.js (Telegram).
 //
 // Usage:  npm run server
 // Switch: set "bot": { "provider": "telegram" } or "discord" in config/defaults.json
-//         or override in ~/.ashmero-orchestrator/user.json (user layer takes precedence)
+//         or override in ~/.phase-orchestrator/user.json (user layer takes precedence)
 
 import { resolve } from './config-resolver.js';
 

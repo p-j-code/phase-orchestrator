@@ -131,8 +131,8 @@ export default {
       const yes = await store.confirmAction({
         title: keepFiles ? 'Detach project?' : 'Delete project and files?',
         body: keepFiles
-          ? `Remove “${name}” from Ashmero while leaving its workspace and guide files on disk.`
-          : `Permanently delete “${name}” from Ashmero and remove its workspace and guide files from disk. This cannot be undone.`,
+          ? `Remove “${name}” from Phase Orchestrator while leaving its workspace and guide files on disk.`
+          : `Permanently delete “${name}” from Phase Orchestrator and remove its workspace and guide files from disk. This cannot be undone.`,
         danger: true,
         confirmLabel: keepFiles ? 'Detach project' : 'Delete project',
       });
@@ -268,7 +268,7 @@ export default {
               <span v-if="isBusy('sync')" class="spinner"></span> ⇅ Git Sync
             </button>
             <button class="btn btn-ghost" :disabled="hasActiveWork || isBusy('remove')" @click="remove(true)"
-                    :title="hasActiveWork ? 'Stop/cancel all project work before detaching' : 'Remove from Ashmero but keep files'">
+                    :title="hasActiveWork ? 'Stop/cancel all project work before detaching' : 'Remove from Phase Orchestrator but keep files'">
               <span v-if="isBusy('remove')" class="spinner"></span> Detach
             </button>
             <button class="btn btn-danger" :disabled="hasActiveWork || isBusy('remove')" @click="remove(false)"

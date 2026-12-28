@@ -69,7 +69,7 @@ ashmero-orchestrator/
 ├── state/
 │   ├── orchestrator.db            # SQLite
 │   └── context/<project>/         # Hybrid Context Compiler manifests (gitignored)
-└── ~/.ashmero-orchestrator/user.json   # machine-level config (not in repo)
+└── ~/.phase-orchestrator/user.json   # machine-level config (not in repo)
 ```
 
 ## Config cascade
@@ -78,7 +78,7 @@ ashmero-orchestrator/
 
 ```
 config/defaults.json
-  └── ~/.ashmero-orchestrator/user.json (user.overrides)
+  └── ~/.phase-orchestrator/user.json (user.overrides)
         └── config/profiles/<profile>.json (referenced by project.profile)
               └── projects/<name>/project.json (project.overrides)
                     └── projects/<name>/.guide/plan.json (per-phase overrides)
@@ -1853,7 +1853,7 @@ The orchestrator captures `computeDistillCutoff(projDir)` (the newest `ts` in th
 ### Cross-project global lessons (Phase 80 / brief 05 P3)
 
 Some lessons generalize beyond one project ("prefer `path.join` over string concat on a node
-stack"). Those live in a **shared** `~/.ashmero-orchestrator/global-lessons.jsonl` (beside
+stack"). Those live in a **shared** `~/.phase-orchestrator/global-lessons.jsonl` (beside
 `user.json`), rows `{ ts, project, tags, lesson, last_matched }`, so a brand-new project inherits
 hard-won cross-stack knowledge. **Zero extra LLM calls**: the existing `lessons-distill` prompt is
 extended with one *static, byte-identical* instruction (`GENERAL_SECTION_INSTRUCTION`, gated by
